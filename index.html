@@ -8,8 +8,22 @@
 <meta property="og:title" content="Nirvana – Keep your switches. Hide the smart part.">
 <meta property="og:description" content="A small smart board behind the switchboard you already have. Phone, voice, timers, and your wall switches still work.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://nirvana-home.github.io/">
+<meta property="og:site_name" content="Nirvana">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://nirvana-home.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nirvana: Keep your switches. Hide the smart part.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nirvana – Keep your switches. Hide the smart part.">
+<meta name="twitter:description" content="A small smart board behind the switchboard you already have. Phone, voice, timers, and your wall switches still work.">
+<meta name="twitter:image" content="https://nirvana-home.github.io/assets/og.jpg">
+<link rel="canonical" href="https://nirvana-home.github.io/">
 <meta name="theme-color" content="#0E1015">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -169,12 +183,216 @@ details p{margin:12px 0 0;color:var(--soft)}
 .contact-lines{margin-top:22px;color:var(--muted);font-size:15px}
 .contact-lines a{color:var(--soft);text-underline-offset:3px}
 
-footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--muted);font-size:15px}
-.foot{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
-.foot .tagline{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--soft);font-size:18px}
-.foot nav{display:flex;gap:22px;flex-wrap:wrap}
-.foot nav a{color:var(--muted);text-decoration:none}
-.foot nav a:hover{color:var(--text)}
+footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);font-size:15px}
+.foot-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
+.foot-top .tagline{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--soft);font-size:18px;margin:12px 0 8px}
+.foot-top a{color:var(--muted);text-decoration:none}
+.foot-top a:hover,.foot-top .brand{color:var(--text)}
+.foot-top nav b{display:block;color:var(--text);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.foot-top nav a{display:block;margin:0 0 9px}
+.foot-bottom{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);font-size:14px}
+
+/* videos */
+.reels{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px 4px 14px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:#39404D transparent}
+.reel{flex:0 0 200px;scroll-snap-align:start;text-decoration:none;color:var(--text);display:block}
+@media (min-width:1100px){.reel{flex:1 1 0;min-width:0}}
+.reel:hover{color:var(--text)}
+.poster{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:9/16;background:#0B0D10;border:1px solid var(--line);box-shadow:0 24px 40px rgba(0,0,0,.45);transition:transform .2s,border-color .2s}
+.reel:hover .poster,.reel:focus-visible .poster{transform:translateY(-3px);border-color:rgba(43,194,79,.7)}
+.poster img{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;left:50%;top:58%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(43,194,79,.95);display:grid;place-items:center;box-shadow:0 0 0 8px rgba(43,194,79,.22),0 10px 30px rgba(0,0,0,.5)}
+.len{position:absolute;right:10px;bottom:10px;padding:2px 9px;border-radius:999px;background:rgba(0,0,0,.7);font-size:12px;font-weight:700}
+.reel h3{font-family:Inter,sans-serif;font-size:16.5px;font-weight:700;letter-spacing:0;line-height:1.35;margin:14px 2px 3px}
+.reel p{margin:0 2px;font-size:14px;color:var(--muted);line-height:1.45}
+dialog.player{padding:0;border:0;background:transparent;max-width:none;max-height:none;overflow:visible}
+dialog.player::backdrop{background:rgba(5,6,9,.88)}
+dialog.player video{display:block;height:min(86vh,calc(92vw * 16 / 9));width:auto;max-width:92vw;border-radius:20px;background:#000}
+dialog.player .x{position:absolute;top:-16px;right:-16px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#111318;font-size:24px;line-height:1;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+
+/* a day */
+.day{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.moment{padding:26px 26px 28px;border-radius:22px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start}
+.moment .t{display:flex;align-items:center;gap:12px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:27px;margin-bottom:12px}
+.moment .t i{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:rgba(43,194,79,.14);flex:none}
+.moment p{margin:0;color:var(--soft);font-size:16px}
+.moment .via{display:inline-block;margin-top:auto;padding-top:16px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+
+/* compare */
+.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;align-items:stretch}
+.way{padding:30px 28px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.way h3{font-size:23px;margin-bottom:4px}
+.way .sub{color:var(--muted);font-size:15px;margin:0 0 22px}
+.way ul{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.way li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.45;color:var(--soft)}
+.way li small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.mk{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center}
+.mk.y{background:rgba(43,194,79,.18)}.mk.n{background:rgba(248,113,113,.16)}.mk.m{background:rgba(245,158,11,.16)}
+.way.us{border:2px solid var(--green);background:linear-gradient(180deg,rgba(43,194,79,.13),var(--card) 60%);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.way.us h3{color:var(--green)}
+
+/* privacy */
+.safe{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.safe .f .ic{background:rgba(60,200,255,.14)}
+.safe .f h3{font-size:19.5px}
+
+/* get the app */
+.appbox{border-radius:32px;padding:48px 56px;background:radial-gradient(circle at 14% 50%,rgba(43,194,79,.22),rgba(43,194,79,0) 50%),#12151C;border:1px solid var(--line);display:grid;grid-template-columns:.7fr 1.3fr;gap:48px;align-items:center}
+.appshot img{width:100%;max-width:250px;margin:0 auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6))}
+.appbox h2{font-size:clamp(32px,4vw,50px)}
+.appbox .lead{margin-top:16px}
+.appbox .cta{margin:26px 0 10px}
+.appbox .ticks{margin-top:24px}
+
+/* partners */
+.partner{border-radius:32px;padding:56px;background:radial-gradient(circle at 88% 18%,rgba(245,158,11,.16),rgba(245,158,11,0) 45%),radial-gradient(circle at 8% 92%,rgba(43,194,79,.18),rgba(43,194,79,0) 45%),#12151C;border:1px solid var(--line);display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.partner h2{font-size:clamp(32px,4vw,50px)}
+.partner .lead{margin-top:18px}
+.partner .cta{margin:28px 0 0}
+.partner-card{padding:28px;border-radius:22px;background:rgba(14,16,21,.55);border:1px solid var(--line)}
+.partner-card b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:20px;margin-bottom:14px}
+
+/* contact extras */
+.share{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:10px 18px;border-radius:999px;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.35);color:var(--soft);text-decoration:none;font-weight:600;font-size:15px}
+.share:hover{color:var(--text);border-color:#25D366}
+.share svg{flex:none}
+
+/* ================= motion ================= */
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes popS{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+@keyframes slideT{from{opacity:0;translate:-48px 0}to{opacity:1;translate:0 0}}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(43,194,79,.55)}75%,100%{box-shadow:0 0 0 18px rgba(43,194,79,0)}}
+@keyframes flashring{from{box-shadow:0 0 0 0 rgba(43,194,79,.7)}to{box-shadow:0 0 0 16px rgba(43,194,79,0)}}
+@keyframes scan{from{top:0}to{top:calc(100% - 3px)}}
+@keyframes waves{0%{transform:scale(.35);opacity:.95}100%{transform:scale(1.7);opacity:0}}
+@keyframes pop5{0%{opacity:0;transform:rotate(6deg) scale(.3)}70%{opacity:1;transform:rotate(6deg) scale(1.12)}100%{opacity:1;transform:rotate(6deg) scale(1)}}
+@keyframes stamp{0%{opacity:0;transform:rotate(-10deg) scale(2.3)}70%{opacity:.9;transform:rotate(-10deg) scale(.92)}100%{opacity:.85;transform:rotate(-10deg) scale(1)}}
+@keyframes glowonce{0%,100%{box-shadow:0 30px 60px rgba(0,0,0,.35)}40%{box-shadow:0 0 0 7px rgba(43,194,79,.28),0 30px 60px rgba(0,0,0,.35)}}
+
+/* header: progress line, active section */
+header{transition:background .3s,box-shadow .3s}
+header.scrolled{background:rgba(14,16,21,.95);box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--green),var(--cyan));transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.nav nav a{position:relative;transition:color .2s}
+.nav nav a.on{color:var(--text)}
+.nav nav a.on::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:2px;background:var(--green)}
+
+/* hero */
+.hero .pill{animation:rise .7s .05s both}
+.hero h1{animation:rise .8s .15s both}
+.hero .lead{animation:rise .8s .3s both}
+.hero .cta{animation:rise .8s .42s both}
+.hero .trust{animation:rise .8s .54s both}
+.art .plate{animation:slideT .9s .3s both}
+.art .lens{animation:popS .9s .55s both,floaty 6s 1.6s ease-in-out infinite}
+.art .chip-voice{animation:popS .6s 1s both,floaty 5s 1.7s ease-in-out infinite}
+.art .chip-on{animation:popS .6s 1.2s both,floaty 5.5s 2s ease-in-out infinite}
+.shine{background:linear-gradient(100deg,var(--green) 0%,var(--green) 40%,#C8F7D4 50%,var(--green) 60%,var(--green) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s 1.6s linear infinite}
+.chip-on.flash::after{content:"";position:absolute;inset:-1px;border-radius:inherit;animation:flashring .9s ease-out;pointer-events:none}
+.chip-on .ic{transition:background .3s}
+.chip-on.off .ic{background:rgba(154,163,178,.16)}
+.chip-on.off .ic svg{opacity:.35}
+.rocker span:last-child::after{transition:opacity .3s}
+
+/* ticker */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0B0D11;padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.track{display:flex;width:max-content;animation:marq 42s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.half{display:flex;gap:46px;padding-right:46px}
+.half span{display:inline-flex;align-items:center;gap:14px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px;color:var(--soft);white-space:nowrap}
+.half span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+
+/* cards light up under the pointer */
+.f,.way,.moment,.x-card,.hub,.story-steps li{position:relative;isolation:isolate}
+.f::after,.way::after,.moment::after,.x-card::after,.hub::after,.story-steps li::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(43,194,79,.15),rgba(43,194,79,0) 60%);opacity:0;transition:opacity .35s;pointer-events:none;z-index:-1}
+.f:hover::after,.way:hover::after,.moment:hover::after,.x-card:hover::after,.hub:hover::after,.story-steps li:hover::after{opacity:1}
+.f,.way,.moment,.x-card{transition:border-color .3s}
+.f:hover,.way:hover,.moment:hover,.x-card:hover{border-color:rgba(43,194,79,.45)}
+
+/* buttons */
+.btn-primary{position:relative;overflow:hidden;isolation:isolate}
+.btn-primary::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));transform:skewX(-20deg);transition:left .7s ease;pointer-events:none}
+.btn-primary:hover::after{left:130%}
+.pulse{animation:ring 2.6s 1.2s infinite}
+
+/* reveal on scroll (classes added by the script) */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .85s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .85s cubic-bezier(.2,.7,.2,1) var(--d,0s),border-color .3s}
+.rv.zoom{transform:scale(.94)}
+.rv.in{opacity:1;transform:none}
+.name .word.rv{filter:blur(16px);letter-spacing:.3em;transition:opacity 1.2s ease,transform 1.2s ease,filter 1.5s ease,letter-spacing 1.8s cubic-bezier(.2,.7,.2,1)}
+.name .word.rv.in{filter:none;letter-spacing:-.02em}
+.x-card h3{display:inline;text-decoration:none;background:linear-gradient(var(--red),var(--red)) no-repeat 0 60%/100% 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.x-card.rv h3{background-size:0% 3px;transition:background-size .7s cubic-bezier(.6,0,.2,1) calc(var(--d,0s) + .5s)}
+.x-card.rv.in h3{background-size:100% 3px}
+.way li{transition:opacity .5s,transform .5s}
+.way.rv li{opacity:0;transform:translateX(-12px)}
+.way.rv.in li{opacity:1;transform:none;transition-delay:calc(var(--d,0s) + .3s + var(--i,0) * .1s)}
+.way li:nth-child(2){--i:1}.way li:nth-child(3){--i:2}.way li:nth-child(4){--i:3}
+.way.us.rv.in{animation:glowonce 1.6s calc(var(--d,0s) + .7s) both}
+.moment .t i{transition:scale .6s cubic-bezier(.3,1.6,.5,1),opacity .6s}
+.moment.rv .t i{scale:.3;opacity:0}
+.moment.rv.in .t i{scale:1;opacity:1;transition-delay:calc(var(--d,0s) + .3s)}
+.fiveg-box.rv:not(.in) .b5,.fiveg-box.rv:not(.in) .b1{opacity:0}
+.fiveg-box.rv.in .b5{animation:pop5 .8s .35s both}
+.fiveg-box.rv.in .b1{animation:stamp .7s .9s both}
+.appshot img{animation:floaty 6s ease-in-out infinite}
+.qrwrap{position:relative}
+.qrwrap::after{content:"";position:absolute;left:-4%;right:-4%;top:0;height:3px;border-radius:3px;background:linear-gradient(90deg,rgba(43,194,79,0),#2BC24F,rgba(43,194,79,0));box-shadow:0 0 16px 2px rgba(43,194,79,.7);animation:scan 2.4s ease-in-out infinite alternate}
+
+/* videos play by themselves */
+.poster video{width:100%;height:100%;object-fit:cover;display:block;background:#0B0D10}
+.auto .reel:not(.manual) .play{display:none}
+.full{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.72);font-size:12px;font-weight:700;opacity:0;transition:opacity .25s}
+.reel:hover .full,.reel:focus-visible .full{opacity:1}
+@media (hover:none){.full{opacity:1}}
+
+/* FAQ opens smoothly where the browser supports it */
+:root{interpolate-size:allow-keywords}
+details::details-content{block-size:0;overflow:clip;transition:block-size .35s ease,content-visibility .35s allow-discrete}
+details[open]::details-content{block-size:auto}
+summary:hover{color:var(--green2)}
+
+/* how it works: plays by itself, on a loop */
+.story{padding:0;overflow:hidden}
+.story-pin{padding:96px 0}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.story-steps{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:14px}
+.story-steps li{display:flex;gap:18px;align-items:flex-start;padding:20px 22px;border-radius:20px;border:1px solid var(--line);background:var(--card);transition:opacity .45s,border-color .45s,background .45s}
+.story-steps .n{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;border:2px solid rgba(43,194,79,.5);color:var(--green);transition:background .45s,color .45s,box-shadow .45s,border-color .45s}
+.story-steps h3{font-size:21px;margin:7px 0 4px}
+.story-steps p{margin:0;color:var(--muted);font-size:15.5px}
+.story-bar{display:none;height:4px;border-radius:4px;background:var(--line);margin-top:20px;overflow:hidden}
+.story-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--cyan));transform-origin:0 50%;transform:scaleX(var(--p,1))}
+.story-on .story-bar{display:block}
+.story-on .story-steps li{opacity:.42;cursor:pointer}
+.story-on .story-steps li:not(.on):hover{opacity:.75}
+.story-steps li:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.story-on .story-steps li.on{opacity:1;border-color:rgba(43,194,79,.55);background:linear-gradient(90deg,rgba(43,194,79,.13),var(--card) 70%)}
+.story-on .story-steps li.on .n{background:var(--green);color:#06210F;border-color:var(--green);box-shadow:0 0 26px rgba(43,194,79,.5)}
+.story-vis{position:relative;width:100%;max-width:520px;aspect-ratio:1/1;margin-left:auto}
+.sv-glow{position:absolute;inset:-8%;background:radial-gradient(circle,rgba(43,194,79,.2),rgba(19,153,249,.06) 45%,rgba(14,16,21,0) 68%)}
+.sv-box{position:absolute;left:14%;top:22%;width:62%;height:48%;border:2px dashed rgba(220,225,231,.3);border-radius:22px}
+.sv-box span{position:absolute;left:-30%;right:-30%;bottom:calc(100% + 12px);text-align:center;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);opacity:calc(1 - var(--c,1))}
+.sv-board{position:absolute;left:19%;top:26%;width:52%;border-radius:14px;box-shadow:0 30px 50px rgba(0,0,0,.6);opacity:calc(.25 + var(--b,1) * .75);transform:translate(calc((1 - var(--b,1)) * 95%),calc((1 - var(--b,1)) * 14%)) rotate(calc((1 - var(--b,1)) * 12deg))}
+.sv-plate{position:absolute;left:10%;top:18%;width:70%;height:56%;border-radius:28px;background:linear-gradient(180deg,#FAFAF8,#E4E4E0);box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 2px 0 #fff;display:flex;gap:5%;align-items:center;padding:0 7%;opacity:var(--c,1);transform:scale(calc(1.08 - var(--c,1) * .08))}
+.sv-plate .rocker.on span:last-child::after{opacity:var(--u,1)}
+.sv-bulb{position:absolute;left:36%;top:-3%;width:14%;aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center;background:rgba(245,158,11,.18);box-shadow:0 0 60px rgba(245,158,11,.55);opacity:var(--u,1);transform:scale(calc(.5 + var(--u,1) * .5))}
+.sv-waves{position:absolute;left:67%;top:30%;width:22%;aspect-ratio:1/1;opacity:var(--a,1)}
+.sv-waves i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(60,200,255,.65);animation:waves 2.4s ease-out infinite}
+.sv-waves i:nth-child(2){animation-delay:.8s}.sv-waves i:nth-child(3){animation-delay:1.6s}
+.sv-phone{position:absolute;right:-2%;bottom:-4%;width:34%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));opacity:var(--a,1);transform:translateY(calc((1 - var(--a,1)) * 30%))}
+.sv-found{right:-4%;top:5%;opacity:var(--a,1);transform:translateY(calc((1 - var(--a,1)) * 16px))}
+.sv-found .ic{background:rgba(43,194,79,.18)}
+.sv-say{left:-2%;bottom:6%;opacity:var(--u,1);transform:translateY(calc((1 - var(--u,1)) * 16px))}
+.sv-say .ic{background:linear-gradient(135deg,#4F7CF7,#1399F9)}
+
+@media (max-width:900px){
+  .story-grid{grid-template-columns:1fr;gap:20px}
+  .story-vis{order:-1;margin:0 auto;max-width:min(100%,440px)}
+  .half span{font-size:18px}
+}
 
 @media (max-width:900px){
   section{padding:72px 0}
@@ -183,34 +401,51 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--muted);f
   .hero{padding:40px 0 72px}
   .hero-grid,.hotel{grid-template-columns:1fr}
   .art{margin:8px auto 0}
-  .prob-grid,.steps,.feat,.hubs{grid-template-columns:1fr}
+  .prob-grid,.steps,.feat,.hubs,.day,.compare,.safe{grid-template-columns:1fr}
+  .partner{grid-template-columns:1fr;padding:40px 26px;gap:28px}
+  .appbox{grid-template-columns:1fr;padding:40px 26px;gap:30px}
+  .appshot img{max-width:190px}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .foot-top > div:first-child{grid-column:1/-1}
   .fiveg-box{grid-template-columns:1fr;padding:44px 28px}
   .badges{justify-content:flex-start}
   .hub-img{height:240px}
 }
-@media (min-width:600px) and (max-width:900px){.feat{grid-template-columns:1fr 1fr}}
+@media (min-width:600px) and (max-width:900px){.feat,.day,.safe{grid-template-columns:1fr 1fr}}
+@media (min-width:901px) and (max-width:1080px){.safe{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){
   body{font-size:16px}
   .chip{font-size:13px;padding:9px 12px 9px 9px}
   .chip .ic{width:30px;height:30px}
   .b5{font-size:48px}.b1{font-size:40px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nirvana Home","url":"https://nirvana-home.github.io/","logo":"https://nirvana-home.github.io/assets/icon-512.png","email":"nirvanahome.support@gmail.com","slogan":"Home, at peace."}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="logo" viewBox="0 0 512 512"><path d="M256 70 L428 168 L428 344 L256 446 L84 344 L84 168 Z" fill="none" stroke="#2BC24F" stroke-width="26" stroke-linejoin="round"/><path d="M196 214a90 90 0 0 1 120 0M226 246a42 42 0 0 1 60 0" fill="none" stroke="#2BC24F" stroke-width="24" stroke-linecap="round"/><path d="M146 348 L256 256 L366 348 M168 330 V392 M344 330 V392" fill="none" stroke="#2BC24F" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><rect x="222" y="318" width="31" height="31" rx="5" fill="#1399F9"/><rect x="259" y="318" width="31" height="31" rx="5" fill="#1399F9"/><rect x="222" y="355" width="31" height="31" rx="5" fill="#1399F9"/><rect x="259" y="355" width="31" height="31" rx="5" fill="#1399F9"/></symbol>
+  <symbol id="i-yes" viewBox="0 0 14 14"><path d="M3 7.4l2.6 2.5L11 4.4" fill="none" stroke="#2BC24F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-no" viewBox="0 0 14 14"><path d="M4 4l6 6M10 4l-6 6" fill="none" stroke="#F87171" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-some" viewBox="0 0 14 14"><path d="M3.5 7h7" fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="#06210F"/></symbol>
 </svg>
 
 <header>
+  <div class="progress" aria-hidden="true"></div>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Nirvana, back to top"><svg width="38" height="38" aria-hidden="true"><use href="#logo"/></svg>Nirvana</a>
     <nav aria-label="Sections">
       <a href="#how">How it works</a>
       <a href="#features">Features</a>
+      <a href="#videos">Videos</a>
       <a href="#hubs">Hubs</a>
       <a href="#hotels">Hotels</a>
+      <a href="#app">App</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-primary btn-sm" href="#updates">Get updates</a>
@@ -222,11 +457,11 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--muted);f
     <div class="wrap hero-grid">
       <div>
         <span class="pill"><i></i>Coming soon</span>
-        <h1>Keep your switches. <span class="g">Hide the smart part.</span></h1>
+        <h1>Keep your switches. <span class="g shine">Hide the smart part.</span></h1>
         <p class="lead">Nirvana is a small smart board that fits behind the switchboard you already have. Your lights and fans work from your phone and your voice, and the switches on the wall still work.</p>
         <div class="cta">
           <a class="btn btn-primary" href="#updates">Get launch updates</a>
-          <a class="btn btn-ghost" href="#how">See how it works</a>
+          <a class="btn btn-ghost" href="#videos"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Watch it in action</a>
         </div>
         <ul class="trust">
           <li>No new switches</li>
@@ -237,11 +472,13 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--muted);f
       <div class="art" role="img" aria-label="A wall switchboard with a magnifying lens showing the Nirvana board hidden behind it">
         <div class="plate"><div class="rocker on"><span></span><span></span></div><div class="rocker"><span></span><span></span></div><div class="rocker"><span></span><span></span></div></div>
         <div class="lens"><img src="assets/x1_board.jpg" alt=""></div>
-        <div class="chip chip-voice"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><b>You said</b>“Turn on the fan”</span></div>
-        <div class="chip chip-on"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="#2BC24F" aria-hidden="true"><path d="M9 21h6v-1H9v1zm3-19a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span><span><b>Living room</b>3 lights on</span></div>
+        <div class="chip chip-voice"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><b>You said</b><span id="say">“Turn on the fan”</span></span></div>
+        <div class="chip chip-on"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="#2BC24F" aria-hidden="true"><path d="M9 21h6v-1H9v1zm3-19a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span><span><b id="room">Living room</b><span id="state">3 lights on</span></span></div>
       </div>
     </div>
   </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track"><div class="half"><span>No new switches</span><span>Wall switches still work</span><span>Works without the internet at home</span><span>Hindi and English voice</span><span>Ceiling fan speed</span><span>Guest QR passes</span><span>Estimated units and bill</span><span>Signed, private commands</span><span>Hotels and homestays</span><span>Android app</span></div><div class="half"><span>No new switches</span><span>Wall switches still work</span><span>Works without the internet at home</span><span>Hindi and English voice</span><span>Ceiling fan speed</span><span>Guest QR passes</span><span>Estimated units and bill</span><span>Signed, private commands</span><span>Hotels and homestays</span><span>Android app</span></div></div></div>
 
   <section class="name" aria-labelledby="name-h">
     <div class="wrap">
@@ -259,21 +496,37 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--muted);f
       <h2 id="prob-h">Many smart homes ask you to start over.</h2>
       <div class="prob-grid">
         <div class="x-card"><span class="x"><svg width="14" height="14" viewBox="0 0 14 14" stroke="#F87171" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></span><div><h3>Throw out your switches</h3><p>New smart switches for every room.</p></div></div>
-        <div class="x-card"><span class="x"><svg width="14" height="14" viewBox="0 0 14 14" stroke="#F87171" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></span><div><h3>Break open the walls</h3><p>More work, dust and cost.</p></div></div>
+        <div class="x-card"><span class="x"><svg width="14" height="14" viewBox="0 0 14 14" stroke="#F87171" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></span><div><h3>Smart bulbs everywhere</h3><p>And they stop listening when someone flips the wall switch.</p></div></div>
         <div class="x-card"><span class="x"><svg width="14" height="14" viewBox="0 0 14 14" stroke="#F87171" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></span><div><h3>Teach the family again</h3><p>Everyone has to learn new buttons.</p></div></div>
       </div>
       <div class="answer"><strong>Nirvana doesn't.</strong><span>It works with the switchboard you already have, so nothing on your wall changes, and anyone can still just press a switch.</span></div>
     </div>
   </section>
 
-  <section id="how" aria-labelledby="how-h" style="padding-top:24px">
-    <div class="wrap">
-      <span class="kicker">How it works</span>
-      <h2 id="how-h">Hidden behind. Felt everywhere.</h2>
-      <div class="steps">
-        <div class="step"><div class="n">1</div><h3>Fitted behind your switchboard</h3><p>An electrician fits the Nirvana board in the box behind your switchboard. Your switches stay right where they are.</p></div>
-        <div class="step"><div class="n">2</div><h3>Set up from the app</h3><p>Scan the code on the hub with the Nirvana Home app, choose your Wi-Fi, and name your lights and fans.</p></div>
-        <div class="step"><div class="n">3</div><h3>Use it your way</h3><p>Tap in the app, say it out loud, set a timer, or press the switch on the wall like always.</p></div>
+  <section id="how" class="story" aria-labelledby="how-h">
+    <div class="story-pin">
+      <div class="wrap story-grid">
+        <div class="story-text">
+          <span class="kicker">How it works</span>
+          <h2 id="how-h">Hidden behind. Felt everywhere.</h2>
+          <ol class="story-steps">
+            <li class="on"><span class="n">1</span><div><h3>Fitted behind your switchboard</h3><p>An electrician fits the Nirvana board in the box behind your switchboard. Your switches stay right where they are.</p></div></li>
+            <li><span class="n">2</span><div><h3>Set up from the app</h3><p>Scan the code on the hub with the Nirvana Home app, choose your Wi-Fi, and name your lights and fans.</p></div></li>
+            <li><span class="n">3</span><div><h3>Use it your way</h3><p>Tap in the app, say it out loud, set a timer, or press the switch on the wall like always.</p></div></li>
+          </ol>
+          <div class="story-bar" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="story-vis" aria-hidden="true">
+          <div class="sv-glow"></div>
+          <div class="sv-box"><span>The box behind your switchboard</span></div>
+          <img class="sv-board" src="assets/x1_board.jpg" width="1000" height="794" alt="">
+          <div class="sv-plate"><div class="rocker on"><span></span><span></span></div><div class="rocker"><span></span><span></span></div><div class="rocker"><span></span><span></span></div></div>
+          <div class="sv-bulb"><svg width="44%" height="44%" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M9 21h6v-1H9v1zm3-19a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div>
+          <div class="sv-waves"><i></i><i></i><i></i></div>
+          <img class="sv-phone" src="assets/app_home.png" width="400" height="837" alt="">
+          <div class="chip sv-found"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2BC24F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span><b>Hub found</b>Living room</span></div>
+          <div class="chip sv-say"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><b>You said</b>“Light 1 on”</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -302,6 +555,52 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--muted);f
     </div>
   </section>
 
+  <section id="videos" aria-labelledby="vid-h" style="padding-top:24px">
+    <div class="wrap">
+      <span class="kicker">Watch</span>
+      <h2 id="vid-h">See it in action.</h2>
+      <p class="lead" style="margin-top:18px">Five short videos, about 20 seconds each.</p>
+      <div class="reels">
+        <a class="reel" href="assets/video/reel-5g.mp4" data-video="assets/video/reel-5g.mp4">
+          <div class="poster"><video muted loop playsinline preload="none" poster="assets/video/reel-5g.jpg" data-src="assets/video/reel-5g-preview.mp4" aria-label="Video: Your phone is 5G"></video><span class="play"><svg width="26" height="26" aria-hidden="true"><use href="#i-play"/></svg></span><span class="len">0:18</span><span class="full"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Watch larger</span></div>
+          <h3>Your phone is 5G. Your home?</h3><p>What Nirvana is, in 18 seconds.</p>
+        </a>
+        <a class="reel" href="assets/video/reel-x1-fan.mp4" data-video="assets/video/reel-x1-fan.mp4">
+          <div class="poster"><video muted loop playsinline preload="none" poster="assets/video/reel-x1-fan.jpg" data-src="assets/video/reel-x1-fan-preview.mp4" aria-label="Video: 2 AM, the fan is too fast"></video><span class="play"><svg width="26" height="26" aria-hidden="true"><use href="#i-play"/></svg></span><span class="len">0:22</span><span class="full"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Watch larger</span></div>
+          <h3>The fan, from bed</h3><p>Voice, dial, wall knob and sleep timer on the Nirvana X1.</p>
+        </a>
+        <a class="reel" href="assets/video/reel-m1.mp4" data-video="assets/video/reel-m1.mp4">
+          <div class="poster"><video muted loop playsinline preload="none" poster="assets/video/reel-m1.jpg" data-src="assets/video/reel-m1-preview.mp4" aria-label="Video: Leaving home? Did you switch everything off?"></video><span class="play"><svg width="26" height="26" aria-hidden="true"><use href="#i-play"/></svg></span><span class="len">0:22</span><span class="full"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Watch larger</span></div>
+          <h3>&ldquo;Sab band.&rdquo; All off.</h3><p>Scenes, schedules and wall switches on the Nirvana M1.</p>
+        </a>
+        <a class="reel" href="assets/video/reel-hotel.mp4" data-video="assets/video/reel-hotel.mp4">
+          <div class="poster"><video muted loop playsinline preload="none" poster="assets/video/reel-hotel.jpg" data-src="assets/video/reel-hotel-preview.mp4" aria-label="Video: Guest checked out at 11, the lights didn't"></video><span class="play"><svg width="26" height="26" aria-hidden="true"><use href="#i-play"/></svg></span><span class="len">0:23</span><span class="full"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Watch larger</span></div>
+          <h3>Every room from the front desk</h3><p>Room QR at check-in. Access ends at check-out.</p>
+        </a>
+        <a class="reel" href="assets/video/reel-guest.mp4" data-video="assets/video/reel-guest.mp4">
+          <div class="poster"><video muted loop playsinline preload="none" poster="assets/video/reel-guest.jpg" data-src="assets/video/reel-guest-preview.mp4" aria-label="Video: Guests at home? Which switch is the fan?"></video><span class="play"><svg width="26" height="26" aria-hidden="true"><use href="#i-play"/></svg></span><span class="len">0:23</span><span class="full"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Watch larger</span></div>
+          <h3>Guest passes</h3><p>Share the switches, not the password.</p>
+        </a>
+      </div>
+      <p class="small">The videos have no sound.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="day-h" style="padding-top:24px">
+    <div class="wrap">
+      <span class="kicker">A day with Nirvana</span>
+      <h2 id="day-h">A calm day, start to finish.</h2>
+      <div class="day">
+        <div class="moment"><div class="t"><i style="background:rgba(245,158,11,.16)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></i>6:00 AM</div><p>The porch light switches off on its schedule. Nobody has to remember.</p><span class="via">Schedule</span></div>
+        <div class="moment"><div class="t"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2BC24F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i>9:15 AM</div><p>Running late? Say &ldquo;Sab band&rdquo; on your way out, and every light and fan goes off.</p><span class="via">Voice</span></div>
+        <div class="moment"><div class="t"><i style="background:rgba(60,200,255,.16)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3CC8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></i>2:00 PM</div><p>At the office, the app shows the bedroom fan still running. Switch it off from there.</p><span class="via">From anywhere</span></div>
+        <div class="moment"><div class="t"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2BC24F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></i>7:30 PM</div><p>Movie time. One tap: TV on, tube light off, lamp on.</p><span class="via">Scene</span></div>
+        <div class="moment"><div class="t"><i style="background:rgba(138,164,255,.16)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8AA4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></i>10:30 PM</div><p>Fan on Low, sleep timer for one hour. It switches off after you fall asleep.</p><span class="via">Nirvana X1</span></div>
+        <div class="moment"><div class="t"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2BC24F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></i>1st of the month</div><p>See last month's estimated units and bill, for each light and fan.</p><span class="via">Energy</span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="fiveg" aria-labelledby="fiveg-h">
     <div class="wrap">
       <div class="fiveg-box">
@@ -310,6 +609,33 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--muted);f
           <p>Nirvana runs on your home Wi-Fi. No SIM or 5G plan needed.</p>
         </div>
         <div class="badges" aria-hidden="true"><span class="b5">5G</span><span class="b1">1G</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cmp-h">
+    <div class="wrap">
+      <span class="kicker">Compare</span>
+      <h2 id="cmp-h">Three ways to a smart home.</h2>
+      <div class="compare">
+        <div class="way"><h3>Smart bulbs and plugs</h3><p class="sub">Buy one for every light.</p><ul>
+          <li><span class="mk y"><svg width="14" height="14" aria-hidden="true"><use href="#i-yes"/></svg></span><span>Your switchboard stays</span></li>
+          <li><span class="mk n"><svg width="14" height="14" aria-hidden="true"><use href="#i-no"/></svg></span><span>The wall switch cuts them off<small>Flip it off and the app can't reach the bulb.</small></span></li>
+          <li><span class="mk n"><svg width="14" height="14" aria-hidden="true"><use href="#i-no"/></svg></span><span>No ceiling fan speed</span></li>
+          <li><span class="mk m"><svg width="14" height="14" aria-hidden="true"><use href="#i-some"/></svg></span><span>Everyone must leave the switch on</span></li>
+        </ul></div>
+        <div class="way"><h3>New smart switches</h3><p class="sub">Replace the switchboard.</p><ul>
+          <li><span class="mk n"><svg width="14" height="14" aria-hidden="true"><use href="#i-no"/></svg></span><span>The old switchboard comes out</span></li>
+          <li><span class="mk y"><svg width="14" height="14" aria-hidden="true"><use href="#i-yes"/></svg></span><span>Switches on the wall work</span></li>
+          <li><span class="mk m"><svg width="14" height="14" aria-hidden="true"><use href="#i-some"/></svg></span><span>Fan speed on some models</span></li>
+          <li><span class="mk m"><svg width="14" height="14" aria-hidden="true"><use href="#i-some"/></svg></span><span>Often new buttons to learn</span></li>
+        </ul></div>
+        <div class="way us"><h3>Nirvana</h3><p class="sub">Add a board behind your switchboard.</p><ul>
+          <li><span class="mk y"><svg width="14" height="14" aria-hidden="true"><use href="#i-yes"/></svg></span><span>Your switchboard stays</span></li>
+          <li><span class="mk y"><svg width="14" height="14" aria-hidden="true"><use href="#i-yes"/></svg></span><span>Wall switches work as always</span></li>
+          <li><span class="mk y"><svg width="14" height="14" aria-hidden="true"><use href="#i-yes"/></svg></span><span>Fan speed with the Nirvana X1<small>From the app, your voice or a knob.</small></span></li>
+          <li><span class="mk y"><svg width="14" height="14" aria-hidden="true"><use href="#i-yes"/></svg></span><span>Nothing new to learn</span></li>
+        </ul></div>
       </div>
     </div>
   </section>
@@ -349,19 +675,77 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--muted);f
     </div>
   </section>
 
+  <section aria-labelledby="safe-h" style="padding-top:24px">
+    <div class="wrap">
+      <span class="kicker" style="color:var(--cyan)">Private by design</span>
+      <h2 id="safe-h">Your home stays yours.</h2>
+      <div class="safe">
+        <div class="f"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3CC8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></div><h3>A key for every hub</h3><p>Each hub has its own secret key, printed on its label. One hub's key opens nothing else.</p></div>
+        <div class="f"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3CC8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Signed commands</h3><p>Each command from the app carries a one-time signature, so the key itself never travels over your Wi-Fi.</p></div>
+        <div class="f"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3CC8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7"/></svg></div><h3>Guest access that ends</h3><p>Guest QR codes stop working at the time you choose, or the moment you end them.</p></div>
+        <div class="f"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3CC8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><h3>Only Nirvana updates</h3><p>A hub installs only firmware that is signed by Nirvana.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section id="hotels" aria-labelledby="hotels-h" style="background:linear-gradient(180deg,var(--bg) 0%,#12151B 50%,var(--bg) 100%)">
     <div class="wrap hotel">
       <div>
         <span class="kicker">For hotels and homestays</span>
         <h2 id="hotels-h">Hand guests a QR code, not a remote.</h2>
-        <p class="lead" style="margin-top:22px">At check-in, the front desk prints one QR code for the room. The guest scans it with the Nirvana Home app and switches that room's lights and fans from their phone.</p>
+        <p class="lead" style="margin-top:22px">At check-in, the front desk prints one QR code for the room. The guest scans it with the <a href="#app">Nirvana Home app</a> and switches that room's lights and fans from their phone.</p>
         <div class="chips"><span>Works only for their room</span><span>Stops by itself at check-out</span><span>Guests need no account</span><span>Energy for every stay</span></div>
         <p style="color:var(--muted);margin:0">The Nirvana Hotel app on the front-desk PC handles check-in, check-out, and switching off empty rooms, with staff sign-in and an activity log.</p>
+        <div class="cta" style="margin:28px 0 0">
+          <a class="btn btn-primary" href="mailto:nirvanahome.support@gmail.com?subject=Hotel%20demo&amp;body=Hi%20Nirvana%20team%2C%0A%0AWe%27d%20like%20a%20demo%20of%20Nirvana%20for%20our%20property.%0A%0AHotel%20or%20homestay%20name%3A%20%0ACity%3A%20%0ANumber%20of%20rooms%3A%20%0A">Book a hotel demo</a>
+          <a class="btn btn-ghost" href="assets/nirvana-for-hotels.pdf" download>Download the one-pager (PDF)</a>
+        </div>
       </div>
       <div class="qr-card" role="img" aria-label="Example room QR code card">
         <div class="room"><b>Room 102</b><span>Guest access</span></div>
-        <svg viewBox="-1 -1 27 27" aria-hidden="true" shape-rendering="crispEdges"><path fill="#111318" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM12 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM16 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM21 8h1v1h-1zM24 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM2 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM14 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM18 16h1v1h-1zM22 16h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM23 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM16 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM19 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1z"/></svg>
+        <div class="qrwrap"><svg viewBox="-1 -1 27 27" aria-hidden="true" shape-rendering="crispEdges"><path fill="#111318" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM12 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM9 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM16 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM21 8h1v1h-1zM24 8h1v1h-1zM0 9h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM23 12h1v1h-1zM2 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM1 14h1v1h-1zM3 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM14 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM18 16h1v1h-1zM22 16h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM23 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM16 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM19 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM19 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1z"/></svg></div>
         <p>Scan with the Nirvana Home app</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="app" aria-labelledby="app-h">
+    <div class="wrap">
+      <div class="appbox">
+        <div class="appshot"><img src="assets/app_home.png" width="400" height="837" loading="lazy" alt="The Nirvana Home app"></div>
+        <div>
+          <span class="kicker">Get the app</span>
+          <h2 id="app-h">Nirvana Home for Android.</h2>
+          <p class="lead">For Nirvana owners, and for guests who've been given a Nirvana QR code. Free to download. Guests don't need an account.</p>
+          <div class="cta"><a class="btn btn-primary pulse" id="apk" href="https://github.com/mrinmaybappa-dev/nirvana-home-app/releases/latest"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download for Android</a></div>
+          <p class="small" id="apk-info">The latest version · Android 8.1 or newer · No iPhone app yet</p>
+          <ul class="ticks">
+            <li>Keeps itself up to date after you install it</li>
+            <li>The first time, Android asks you to allow installs from your browser</li>
+            <li>Signed by Nirvana Home, so only our updates can replace it</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="partners" aria-labelledby="partner-h">
+    <div class="wrap">
+      <div class="partner">
+        <div>
+          <span class="kicker" style="color:var(--amber)">Electricians and shops</span>
+          <h2 id="partner-h">Fit Nirvana in your city.</h2>
+          <p class="lead">Nirvana is fitted by electricians, so we want to hear from you. Tell us your city and we'll be in touch before launch.</p>
+          <div class="cta"><a class="btn btn-primary" href="mailto:nirvanahome.support@gmail.com?subject=Partner%20with%20Nirvana&amp;body=Hi%20Nirvana%20team%2C%0A%0AI%27d%20like%20to%20fit%20or%20sell%20Nirvana.%0A%0AName%3A%20%0ACity%3A%20%0AElectrician%20or%20shop%3A%20%0A">Become a partner</a></div>
+        </div>
+        <div class="partner-card">
+          <b>Why customers will ask for it</b>
+          <ul class="ticks">
+            <li>It goes in the box behind the switchboard they already have</li>
+            <li>Their wall switches keep working</li>
+            <li>They set it up themselves from the app</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -372,10 +756,14 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--muted);f
       <div class="faq">
         <details><summary>Do I need new switches?</summary><p>No. Nirvana fits behind the switchboard you already have, and the switches on the wall keep working as before.</p></details>
         <details><summary>Who installs it?</summary><p>Nirvana connects to your home's mains wiring, so it must be fitted by a qualified electrician. After that, you set it up yourself from the app.</p></details>
+        <details><summary>Will it work with my ceiling fan?</summary><p>The Nirvana X1 is made for regular ceiling fans, the kind you control with a regulator on the wall. It sets the speed from the app, your voice or an optional knob on the wall. The Nirvana M1 switches fans on and off.</p></details>
         <details><summary>What happens if the internet goes down?</summary><p>At home, the app talks to Nirvana directly over your Wi-Fi, so your lights and fans keep working. Control from outside the home needs the internet.</p></details>
-        <details><summary>Which phones does the app work on?</summary><p>Android phones with Android 8.1 or newer.</p></details>
+        <details><summary>Do the wall switches work if the Wi-Fi is down?</summary><p>Yes. Your switches are wired to the Nirvana board, so they work whenever there's power, Wi-Fi or not.</p></details>
+        <details><summary>Can I switch things on and off when I'm away?</summary><p>Yes, once the hub is linked to your Nirvana account in the app. Then the app works over the internet from anywhere. At home it uses your Wi-Fi, even when the internet is down.</p></details>
+        <details><summary>Which phones does the app work on?</summary><p>Android phones with Android 8.1 or newer. There's no iPhone app yet. <a href="#app">Download the app</a>.</p></details>
         <details><summary>Does it need a SIM card or a 5G plan?</summary><p>No. Nirvana joins your home Wi-Fi like any other device.</p></details>
         <details><summary>Is my home safe from strangers?</summary><p>On your home network, every command from the app is signed with your hub's own key, so the key itself never travels over the Wi-Fi. Guest QR codes work only for the time you choose. See our <a href="privacy.html">privacy policy</a>.</p></details>
+        <details><summary>How much will it cost?</summary><p>We'll share prices at launch. Email us below and you'll hear first.</p></details>
         <details><summary>When can I buy it?</summary><p>Nirvana is coming soon. Email us below and we'll tell you as soon as it's ready.</p></details>
       </div>
     </div>
@@ -386,28 +774,262 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;color:var(--muted);f
       <div class="updates-box">
         <svg width="64" height="64" aria-hidden="true" style="margin:0 auto 18px;display:block;filter:drop-shadow(0 0 20px rgba(43,194,79,.5))"><use href="#logo"/></svg>
         <h2 id="up-h">Be the first to know.</h2>
-        <p class="lead">Nirvana is launching soon. Email us and we'll tell you when it's ready, or ask us anything.</p>
+        <p class="lead">Nirvana is launching soon. Tell us your city and we'll let you know when it's ready, or ask us anything.</p>
         <div class="cta">
-          <a class="btn btn-primary" href="mailto:nirvanahome.support@gmail.com?subject=Tell%20me%20when%20Nirvana%20launches">Email us</a>
+          <a class="btn btn-primary" href="mailto:nirvanahome.support@gmail.com?subject=Tell%20me%20when%20Nirvana%20launches&amp;body=Hi%20Nirvana%20team%2C%0A%0APlease%20tell%20me%20when%20Nirvana%20launches.%0A%0AMy%20city%3A%20%0ARooms%20I%27d%20like%20to%20make%20smart%3A%20%0A">Tell me at launch</a>
+          <a class="btn btn-ghost" href="mailto:nirvanahome.support@gmail.com?subject=Question%20about%20Nirvana">Ask a question</a>
         </div>
         <p class="contact-lines"><a href="mailto:nirvanahome.support@gmail.com">nirvanahome.support@gmail.com</a></p>
+        <a class="share" href="https://wa.me/?text=Have%20a%20look%20at%20Nirvana%3A%20a%20small%20smart%20board%20behind%20the%20switchboard%20you%20already%20have.%20Phone%2C%20voice%20and%20timers%2C%20and%20the%20wall%20switches%20still%20work.%20https%3A//nirvana-home.github.io/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>Know someone doing up their home? Share on WhatsApp</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <div style="display:flex;align-items:center;gap:14px">
-      <a class="brand" href="#top" aria-label="Nirvana, back to top"><svg width="34" height="34" aria-hidden="true"><use href="#logo"/></svg>Nirvana</a>
-      <span class="tagline">Home, at peace.</span>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="#top" aria-label="Nirvana, back to top"><svg width="34" height="34" aria-hidden="true"><use href="#logo"/></svg>Nirvana</a>
+        <p class="tagline">Home, at peace.</p>
+        <a href="mailto:nirvanahome.support@gmail.com">nirvanahome.support@gmail.com</a>
+      </div>
+      <nav aria-label="Product"><b>Product</b><a href="#how">How it works</a><a href="#features">Features</a><a href="#videos">Videos</a><a href="#hubs">Hubs</a><a href="#app">Get the app</a></nav>
+      <nav aria-label="Business"><b>Business</b><a href="#hotels">Hotels and homestays</a><a href="assets/nirvana-for-hotels.pdf">Hotel one-pager (PDF)</a><a href="#partners">Electricians and shops</a></nav>
+      <nav aria-label="Help"><b>Help</b><a href="#faq">Questions</a><a href="privacy.html">Privacy policy</a><a href="delete-account.html">Delete your account</a></nav>
     </div>
-    <nav aria-label="Legal">
-      <a href="privacy.html">Privacy policy</a>
-      <a href="delete-account.html">Delete your account</a>
-    </nav>
-    <div>© 2026 Nirvana Home</div>
+    <div class="foot-bottom">© 2026 Nirvana Home</div>
   </div>
 </footer>
+<dialog class="player" id="player" aria-label="Video player"><button class="x" type="button" aria-label="Close video">&times;</button><video controls playsinline preload="none"></video></dialog>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  var hasIO = "IntersectionObserver" in window;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+
+  /* ---- reveal on scroll ---- */
+  var SEL = [".name .kicker", ".name .word", ".name .word-sub", ".name .meaning", ".name .lead",
+    "main > section > .wrap > .kicker", "main > section > .wrap > h2", "main > section > .wrap > .lead",
+    "main > section > .wrap > .small", "#faq .wrap > div:first-child", ".x-card", ".answer", ".feat .f",
+    ".gallery figure", ".reel", ".moment", ".way", ".hub", ".safe .f", ".hotel > div:first-child > *",
+    ".faq details", ".fiveg-box", ".appbox", ".partner", ".updates-box"].join(",");
+  if (!reduce && hasIO) {
+    var rv = document.querySelectorAll(SEL);
+    each(rv, function (el) {
+      el.classList.add("rv");
+      if (el.matches(".fiveg-box,.appbox,.partner,.updates-box")) el.classList.add("zoom");
+      var p = el.parentElement, i = 0;
+      if (p) {
+        for (var k = 0, n = 0; k < p.children.length; k++) {
+          if (p.children[k] === el) { i = n; break; }
+          if (p.children[k].matches(SEL)) n++;
+        }
+      }
+      if (i) el.style.setProperty("--d", Math.min(i * 0.09, 0.54) + "s");
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.12 });
+    each(rv, function (el) { io.observe(el); });
+  }
+
+  /* ---- menu: highlight the section on screen ---- */
+  var links = document.querySelectorAll('.nav nav a[href^="#"]'), byId = {};
+  each(links, function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+  if (hasIO) {
+    var nio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        each(links, function (a) { a.classList.remove("on"); });
+        if (byId[e.target.id]) byId[e.target.id].classList.add("on");
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    Object.keys(byId).forEach(function (id) { var sec = document.getElementById(id); if (sec) nio.observe(sec); });
+  }
+
+  /* ---- scroll-linked motion ---- */
+  var header = document.querySelector("header"), bar = document.querySelector(".progress");
+  var hero = document.querySelector(".hero"), lens = document.querySelector(".hero .lens");
+  var lensImg = lens ? lens.querySelector("img") : null, plate = document.querySelector(".hero .plate");
+  var chipV = document.querySelector(".hero .chip-voice"), chipO = document.querySelector(".hero .chip-on");
+  var gal = document.querySelectorAll(".gallery img"), hubImgs = document.querySelectorAll(".hub-img img");
+  var qr = document.querySelector(".qr-card");
+  var ticking = false;
+  function centre(el, vh) {
+    var r = el.getBoundingClientRect();
+    if (r.bottom < -60 || r.top > vh + 60) return null;
+    return (r.top + r.height / 2 - vh / 2) / vh;
+  }
+  function frame() {
+    ticking = false;
+    var y = window.pageYOffset || root.scrollTop, vh = window.innerHeight, H = root.scrollHeight - vh;
+    if (bar) bar.style.transform = "scaleX(" + (H > 0 ? Math.min(y / H, 1) : 0).toFixed(4) + ")";
+    if (header) header.classList.toggle("scrolled", y > 8);
+    if (reduce) return;
+    if (hero && lens) {
+      var p = clamp(y / Math.max(hero.offsetHeight * 0.85, 1));
+      lens.style.transform = "translate(" + (-p * 40).toFixed(2) + "%," + (p * 32).toFixed(2) + "%) scale(" + (1 - p * 0.1).toFixed(3) + ")";
+      if (lensImg) lensImg.style.transform = "translate(" + (p * 9).toFixed(2) + "%," + (-p * 7).toFixed(2) + "%)";
+      if (plate) plate.style.transform = "translateY(" + (-p * 36).toFixed(1) + "px)";
+      if (chipV) chipV.style.transform = "translate(" + (-p * 36).toFixed(1) + "px," + (p * 26).toFixed(1) + "px)";
+      if (chipO) chipO.style.transform = "translate(" + (p * 36).toFixed(1) + "px," + (-p * 36).toFixed(1) + "px)";
+    }
+    each(gal, function (img, i) {
+      var c = centre(img, vh);
+      if (c !== null) img.style.transform = "translateY(" + (c * (i % 2 ? 36 : -36)).toFixed(1) + "px)";
+    });
+    each(hubImgs, function (img, i) {
+      var c = centre(img, vh);
+      if (c !== null) img.style.transform = "rotate(" + (c * (i ? 8 : -8)).toFixed(2) + "deg) translateY(" + (c * 24).toFixed(1) + "px)";
+    });
+    if (qr) {
+      var cq = centre(qr, vh);
+      if (cq !== null) qr.style.transform = "rotate(" + (-3 + cq * 10).toFixed(2) + "deg) scale(" + (1 - Math.min(Math.abs(cq), 0.6) * 0.12).toFixed(3) + ")";
+    }
+  }
+  function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(frame); } }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  frame();
+
+  /* ---- how it works: plays by itself, on a loop, while on screen ---- */
+  var story = document.querySelector(".story"), vis = story ? story.querySelector(".story-vis") : null;
+  if (story && vis && !reduce && hasIO) {
+    var items = story.querySelectorAll(".story-steps li");
+    var CYCLE = 13000, STEP2 = 4300, STEP3 = 8300, JUMP = [400, STEP2, STEP3];
+    var elapsed = 0, t0 = 0, raf = 0, shown = -1;
+    var ease = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+    var ph = function (t, a, b) { return ease(clamp((t - a) / (b - a))).toFixed(3); };
+    var paint = function (t) {
+      story.style.setProperty("--b", ph(t, 500, 2000));   /* board slides into the box */
+      story.style.setProperty("--c", ph(t, 2400, 3400));  /* switchboard closes over it */
+      story.style.setProperty("--a", ph(t, 4700, 5900));  /* phone finds the hub */
+      story.style.setProperty("--u", ph(t, 8800, 9800));  /* "Light 1 on" */
+      story.style.setProperty("--p", (t / CYCLE).toFixed(4));
+      vis.style.opacity = t < 400 ? (t / 400).toFixed(3) : t > 12400 ? clamp((12900 - t) / 500).toFixed(3) : "1";
+      var k = t < STEP2 ? 0 : t < STEP3 ? 1 : 2;
+      if (k !== shown) { shown = k; each(items, function (li, n) { li.classList.toggle("on", n === k); }); }
+    };
+    var loop = function (now) { elapsed = (now - t0) % CYCLE; paint(elapsed); raf = window.requestAnimationFrame(loop); };
+    var play = function () { if (!raf) { t0 = performance.now() - elapsed; raf = window.requestAnimationFrame(loop); } };
+    var pause = function () { if (raf) { window.cancelAnimationFrame(raf); raf = 0; } };
+    root.classList.add("story-on");
+    paint(0);
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.intersectionRatio >= 0.35) play();
+        else { pause(); if (!e.isIntersecting) { elapsed = 0; paint(0); } }
+      });
+    }, { threshold: [0, 0.35] }).observe(vis);
+    each(items, function (li, n) {
+      li.tabIndex = 0;
+      var go = function () { elapsed = JUMP[n]; t0 = performance.now() - elapsed; paint(elapsed); };
+      li.addEventListener("click", go);
+      li.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
+  }
+
+  /* ---- hero: the voice bubble types real commands ---- */
+  var say = document.getElementById("say"), room = document.getElementById("room"), state = document.getElementById("state");
+  var rocker = document.querySelector(".hero .rocker");
+  var lines = [["Turn on the fan", "Ceiling fan", "On", 1], ["Fan low", "Ceiling fan", "Low", 1],
+               ["Sab band", "Living room", "All off", 0], ["Light 2 on", "Living room", "Light 2 on", 1]];
+  if (say && room && state && chipO && !reduce) {
+    var li = 0;
+    var typeLine = function () {
+      var L = lines[li], txt = L[0], k = 0;
+      var t = setInterval(function () {
+        k++;
+        say.textContent = "“" + txt.slice(0, k) + "”";
+        if (k < txt.length) return;
+        clearInterval(t);
+        setTimeout(function () {
+          room.textContent = L[1];
+          state.textContent = L[2];
+          chipO.classList.toggle("off", !L[3]);
+          if (rocker) rocker.classList.toggle("on", !!L[3]);
+          chipO.classList.remove("flash"); void chipO.offsetWidth; chipO.classList.add("flash");
+          li = (li + 1) % lines.length;
+          setTimeout(typeLine, 2800);
+        }, 500);
+      }, 75);
+    };
+    setTimeout(typeLine, 2400);
+  }
+
+  /* ---- cards light up under the pointer ---- */
+  document.addEventListener("pointermove", function (e) {
+    var c = e.target && e.target.closest ? e.target.closest(".f,.way,.moment,.x-card,.hub,.story-steps li") : null;
+    if (!c) return;
+    var r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", Math.round(e.clientX - r.left) + "px");
+    c.style.setProperty("--my", Math.round(e.clientY - r.top) + "px");
+  }, { passive: true });
+
+  /* ---- videos: play by themselves on screen; tap for the full video ---- */
+  var vids = document.querySelectorAll(".reel video");
+  var auto = !reduce && !saveData && hasIO;
+  function playVid(v) {
+    if (!v.getAttribute("src")) v.src = v.getAttribute("data-src");
+    v.muted = true;
+    var pr = v.play();
+    if (pr && pr.catch) pr.catch(function () { var r = v.closest(".reel"); if (r) r.classList.add("manual"); });
+  }
+  function onScreen(el) {
+    var r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+  }
+  if (auto) {
+    root.classList.add("auto");
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) playVid(e.target); else e.target.pause(); });
+    }, { threshold: 0.35 });
+    each(vids, function (v) { vio.observe(v); });
+  }
+  var d = document.getElementById("player");
+  if (d && typeof d.showModal === "function") {
+    var big = d.querySelector("video");
+    each(document.querySelectorAll("[data-video]"), function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        each(vids, function (v) { v.pause(); });
+        var pv = a.querySelector("video");
+        big.poster = pv ? pv.poster : "";
+        big.src = a.getAttribute("data-video");
+        d.showModal();
+        var pr = big.play(); if (pr && pr.catch) pr.catch(function () {});
+      });
+    });
+    d.querySelector(".x").addEventListener("click", function () { d.close(); });
+    d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+    d.addEventListener("close", function () {
+      big.pause(); big.removeAttribute("src"); big.load();
+      if (auto) each(vids, function (v) { if (onScreen(v)) playVid(v); });
+    });
+  }
+
+  /* ---- the download button always points at the newest app ---- */
+  var b = document.getElementById("apk"), info = document.getElementById("apk-info");
+  if (b && info && window.fetch) {
+    fetch("https://api.github.com/repos/mrinmaybappa-dev/nirvana-home-app/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (rel) {
+        var apk = (rel.assets || []).filter(function (x) { return /\.apk$/i.test(x.name); })[0];
+        if (!apk) return;
+        b.href = apk.browser_download_url;
+        var ver = String(rel.tag_name || "").replace(/^app-/, "");
+        info.textContent = "Version " + ver + " · " + (apk.size / 1e6).toFixed(1) + " MB · Android 8.1 or newer · No iPhone app yet";
+      })
+      .catch(function () {});
+  }
+})();
+</script>
 </body>
 </html>
