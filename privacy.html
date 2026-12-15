@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nirvana Home – Privacy Policy</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; line-height: 1.6; color: #1f2937; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  h2 { font-size: 20px; margin-top: 32px; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; }
+  .muted { color: #6b7280; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px; }
+  th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f3f4f6; }
+  .todo { background: #fef3c7; padding: 0 4px; }
+  .top { margin: 0 0 24px; font-size: 15px; }
+  a { color: #15803d; }
+</style>
+</head>
+<body>
+<p class="top"><a href="index.html">&larr; Nirvana home page</a></p>
+<h1>Nirvana Home – Privacy Policy</h1>
+<p class="muted">Effective date: 10 December 2026</p>
+
+<p>This policy explains what the <strong>Nirvana Home</strong> Android app ("the app") collects, why, who it is shared with, and the choices you have.
+The app is published by Nirvana Home ("we", "us"). Questions: <a href="mailto:nirvanahome.support@gmail.com">nirvanahome.support@gmail.com</a>.</p>
+
+<h2>Summary</h2>
+<ul>
+  <li>We do not sell your data and the app shows no ads.</li>
+  <li>The app talks to your Nirvana hubs directly on your home Wi-Fi whenever it can. The cloud is used for your account and for control when you are away from home.</li>
+  <li>Wi-Fi passwords, hub keys and guest passes stay on your phone (encrypted) and on your hubs.</li>
+  <li>You can delete your account in the app (Profile &gt; Delete account) or by request (see "Deleting your account").</li>
+</ul>
+
+<h2>What the app collects and why</h2>
+<table>
+  <tr><th>Data</th><th>Why</th><th>Where it goes</th></tr>
+  <tr><td><strong>Email address and password</strong> (your account)</td>
+      <td>To sign you in and link your hubs to your account.</td>
+      <td>The ESP RainMaker cloud by Espressif Systems (runs on Amazon Web Services). The password is never stored by the app; the sign-in tokens are stored encrypted on your phone.</td></tr>
+  <tr><td><strong>Hub and device data</strong>: hub names, device names, on/off states, schedules, scenes, energy readings, firmware version, hub serial number</td>
+      <td>To show and control your devices, run schedules, and show energy use.</td>
+      <td>Your hubs, and the RainMaker cloud for hubs linked to your account. Energy history is also kept on your phone.</td></tr>
+  <tr><td><strong>Location</strong> (approximate area from your phone's last known location)</td>
+      <td>To show the local weather on the home screen. Android also requires the location permission to scan for Wi-Fi networks and Bluetooth devices while you set up a new hub.</td>
+      <td>The coordinates are sent to OpenWeatherMap to get the weather. They are not stored by us. The app does not use your location in the background.</td></tr>
+  <tr><td><strong>Microphone</strong> (voice commands)</td>
+      <td>Only when you tap the mic button or the voice widget, to turn a spoken command such as "Light 1 on" into text.</td>
+      <td>Speech is turned into text by your phone's speech recognition service (usually Google's). The app does not record, store or upload audio; it keeps only the text long enough to carry out the command.</td></tr>
+  <tr><td><strong>Wi-Fi network name and password</strong></td>
+      <td>To connect a new hub to your Wi-Fi during setup.</td>
+      <td>Sent only to the hub over Bluetooth. Saved encrypted on your phone so you can set up the next hub; never sent to us.</td></tr>
+  <tr><td><strong>Hub label codes</strong> (setup code, LAN key, reset PIN) and <strong>guest passes</strong></td>
+      <td>To talk to your hubs securely on your Wi-Fi and to share time-limited guest access.</td>
+      <td>Stored encrypted on your phone. Your hub also keeps its LAN key in your RainMaker account, so your other phones signed in to the same account can use it. Guest passes go only to the people you share them with.</td></tr>
+  <tr><td><strong>Crash reports</strong> (app version, phone model, Android version, the place in the code where the app crashed, a random installation ID)</td>
+      <td>To find and fix crashes.</td>
+      <td>Google Firebase Crashlytics. You can switch this off in Profile &gt; Privacy &amp; data.</td></tr>
+  <tr><td><strong>Diagnostics you choose to send</strong></td>
+      <td>When you tap "Share diagnostics", to help support solve a problem.</td>
+      <td>Only where you send it (for example your email app). It contains your hubs' status and a recent local-network log, without passwords or keys.</td></tr>
+</table>
+
+<p>The app does not collect your contacts, photos, files, call logs, advertising ID, or precise location history. The QR code scanner (used to read a hub's label) is Google's code scanner; the app receives only the decoded text, not the camera image.</p>
+
+<h2>Firmware updates</h2>
+<p>To check for and download new hub firmware, the app and your hubs read a release file from GitHub (github.com). This request contains no personal data, but like any web request it reveals your IP address to GitHub.</p>
+
+<h2>Who we share data with</h2>
+<p>Only the service providers named above, and only to make the app work: Espressif Systems (ESP RainMaker cloud, on Amazon Web Services), OpenWeatherMap (weather), Google (Firebase Crashlytics, speech recognition, QR code scanner) and GitHub (firmware files). Each handles data under its own privacy policy. We do not share data with anyone else unless the law requires it.</p>
+
+<h2>Security</h2>
+<p>Communication with the cloud uses HTTPS/TLS. On your home network, the app signs every command with your hub's own key, so the key itself is never sent over Wi-Fi. Keys, passwords, guest passes and sign-in tokens are stored on your phone encrypted with a key held by Android's secure keystore.</p>
+
+<h2>How long data is kept</h2>
+<ul>
+  <li>Your account and the hub data in the RainMaker cloud: until you delete your account.</li>
+  <li>Energy history on your phone: the last 30 days, and all of it is removed when you uninstall the app or clear its data.</li>
+  <li>Crash reports: up to 90 days (Firebase Crashlytics).</li>
+</ul>
+
+<h2 id="delete">Deleting your account</h2>
+<p><strong>In the app:</strong> Profile &gt; Delete account. We email you a code to confirm, then your account, the link to your hubs, sharing and cloud schedules are deleted permanently.</p>
+<p><strong>Without the app:</strong> see <a href="delete-account.html">How to delete your Nirvana account</a>, or email <a href="mailto:nirvanahome.support@gmail.com?subject=Delete%20my%20Nirvana%20account">nirvanahome.support@gmail.com</a> from the address you signed up with.</p>
+<p>Your hubs keep working with their wall switches after the account is deleted, and can be set up again with a new account. Data kept only on your phone is removed when you uninstall the app.</p>
+
+<h2>Children</h2>
+<p>The app is meant for adults who manage their home's electrical devices. It is not directed at children under 13, and we do not knowingly collect data from them.</p>
+
+<h2>Changes to this policy</h2>
+<p>If this policy changes, we will update this page and the effective date above. Important changes will also be announced in the app.</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:nirvanahome.support@gmail.com">nirvanahome.support@gmail.com</a><br>
+Nirvana Home</p>
+</body>
+</html>
