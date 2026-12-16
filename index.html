@@ -1175,7 +1175,7 @@ details p{margin:2px 0 14px}
     else { v.preload = "metadata"; v.addEventListener("loadedmetadata", go, { once: true }); v.load(); }
   }
   bs.forEach(function (b) { b.addEventListener("click", function () { seek(+b.getAttribute("data-t")); }); });
-  v.addEventListener("timeupdate", function () {
+  function mark() {
     var cur = null;
     bs.forEach(function (b) { if (v.currentTime >= +b.getAttribute("data-t") - 0.3) cur = b; });
     if (cur === last) return;
@@ -1192,7 +1192,9 @@ details p{margin:2px 0 14px}
       }
     }
     last = cur;
-  });
+  }
+  v.addEventListener("timeupdate", mark);
+  v.addEventListener("seeked", mark);
 })();
 </script>
 </body>
