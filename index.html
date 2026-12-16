@@ -419,12 +419,73 @@ summary:hover{color:var(--green2)}
   .chip .ic{width:30px;height:30px}
   .b5{font-size:48px}.b1{font-size:40px}
 }
+
+/* ---- v3: app guide video ---- */
+.guide{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:24px;margin-top:40px;align-items:stretch}
+.guide-player{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.guide-player video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.guide-side{position:relative;min-height:200px}
+.chapters{list-style:none;margin:0;padding:6px;border:1px solid var(--line);border-radius:22px;background:var(--card);position:absolute;inset:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#39404D transparent}
+.chapters button{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:baseline;width:100%;min-height:44px;padding:10px 14px;border-radius:14px;cursor:pointer;color:var(--soft);font-size:15px;line-height:1.35}
+.chapters button span{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;min-width:38px}
+.chapters button:hover{background:#1E222B;color:var(--text)}
+.chapters button:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.chapters button[aria-current="true"]{background:rgba(43,194,79,.14);color:var(--text)}
+.chapters button[aria-current="true"] span{color:var(--green)}
+.guide-note{margin-top:16px}
+@media (max-width:900px){
+  .guide{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:28px}
+  .guide-player{border-radius:16px}
+  .guide-side{min-height:0}
+  .chapters{position:static;display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:2px 0 10px;border:0;background:none;border-radius:0;scroll-snap-type:x proximity}
+  .chapters li{flex:0 0 auto;scroll-snap-align:start}
+  .chapters button{width:auto;white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px}
+}
+
+/* ---- v3: menu on phones and tablets ---- */
+.menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid #39404D;background:transparent;color:var(--text);align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;padding:0}
+.menu-btn:hover{border-color:var(--green)}
+.menu-btn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.menu-btn[aria-expanded="true"] .mb-open,.menu-btn[aria-expanded="false"] .mb-close{display:none}
+.mnav{position:fixed;left:0;right:0;top:70px;z-index:19;background:rgba(14,16,21,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);overflow-y:auto;padding:6px 24px 24px;animation:mnav .22s ease;box-shadow:0 24px 40px rgba(0,0,0,.45)}
+.mnav[hidden]{display:none}
+@keyframes mnav{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.mnav a:not(.btn){display:flex;align-items:center;justify-content:space-between;min-height:54px;border-bottom:1px solid var(--line);color:var(--soft);text-decoration:none;font-weight:600;font-size:18px}
+.mnav a:not(.btn)::after{content:"\203A";color:var(--muted);font-size:22px}
+.mnav a:not(.btn):hover{color:var(--text)}
+.mnav .btn{margin-top:20px;justify-content:center;width:100%}
+@media (max-width:900px){.menu-btn{display:inline-flex}.nav{gap:12px}}
+@media (max-width:420px){.nav > .btn{display:none}.nav .menu-btn{margin-left:auto}}
+@media (min-width:901px){.mnav{display:none!important}}
+
+/* ---- v3: jumps to a section land below the sticky menu bar ---- */
+html{scroll-padding-top:78px}
+
+/* ---- v3: bigger tap targets ---- */
+.brand{min-height:44px}
+.nav nav a{padding:12px 0}
+.nav nav a.on::after{bottom:5px}
+details{padding:8px 4px}
+summary{padding:12px 0;min-height:48px;align-items:center}
+details p{margin:2px 0 14px}
+.foot-top nav a{margin:0;padding:8px 0}
+.foot-top a[href^="mailto"],.contact-lines a{display:inline-block;padding:10px 0}
+
+/* ---- v3: two hubs side by side on tablets ---- */
+@media (min-width:600px) and (max-width:900px){.hubs{grid-template-columns:1fr 1fr}}
+
+/* ---- v3: back to top ---- */
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:18;width:48px;height:48px;border-radius:50%;border:1px solid #39404D;background:rgba(23,26,33,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--text);display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s,border-color .2s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{border-color:var(--green)}
+.totop:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nirvana Home","url":"https://nirvana-home.github.io/","logo":"https://nirvana-home.github.io/assets/icon-512.png","email":"nirvanahome.support@gmail.com","slogan":"Home, at peace."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Nirvana Home app guide (Hindi)","description":"How to use the Nirvana Home app, step by step: signing in, adding a hub, the Home screen, fan control, voice, groups and scenes, automations, energy, hub settings, guest passes, firmware, widgets and more.","thumbnailUrl":"https://nirvana-home.github.io/assets/video/app-guide-hi.jpg","uploadDate":"2026-12-16","duration":"PT11M56S","contentUrl":"https://nirvana-home.github.io/assets/video/app-guide-hi.mp4","inLanguage":"hi"}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -446,11 +507,24 @@ summary:hover{color:var(--green2)}
       <a href="#hubs">Hubs</a>
       <a href="#hotels">Hotels</a>
       <a href="#app">App</a>
+      <a href="#guide">Guide</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-primary btn-sm" href="#updates">Get updates</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg class="mb-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="mb-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
 </header>
+<nav class="mnav" id="mnav" aria-label="Menu" hidden>
+  <a href="#how">How it works</a>
+  <a href="#features">Features</a>
+  <a href="#videos">Videos</a>
+  <a href="#hubs">Hubs</a>
+  <a href="#hotels">Hotels and homestays</a>
+  <a href="#app">Get the app</a>
+  <a href="#guide">App guide video</a>
+  <a href="#faq">Questions</a>
+  <a class="btn btn-primary" href="#updates">Get launch updates</a>
+</nav>
 
 <main id="top">
   <section class="hero">
@@ -606,7 +680,6 @@ summary:hover{color:var(--green2)}
       <div class="fiveg-box">
         <div>
           <h2 id="fiveg-h">Your phone is <span class="grad">5G.</span><br>When will your home go <span class="g">5G?</span></h2>
-          <p>Nirvana runs on your home Wi-Fi. No SIM or 5G plan needed.</p>
         </div>
         <div class="badges" aria-hidden="true"><span class="b5">5G</span><span class="b1">1G</span></div>
       </div>
@@ -724,8 +797,43 @@ summary:hover{color:var(--green2)}
             <li>The first time, Android asks you to allow installs from your browser</li>
             <li>Signed by Nirvana Home, so only our updates can replace it</li>
           </ul>
+          <p style="margin:26px 0 0"><a class="btn btn-ghost btn-sm" href="#guide"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>Watch the app guide</a></p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="guide" aria-labelledby="guide-h" style="padding-top:24px">
+    <div class="wrap">
+      <span class="kicker">App guide</span>
+      <h2 id="guide-h">Learn the whole app in 12 minutes.</h2>
+      <p class="lead" style="margin-top:18px">From signing in and adding your first hub to voice, scenes, energy and guest passes, step by step. Tap a chapter to jump to it.</p>
+      <div class="guide">
+        <div class="guide-player">
+          <video id="guide-video" controls playsinline preload="none" width="1280" height="720" poster="assets/video/app-guide-hi.jpg" aria-label="Nirvana Home app guide, narrated in Hindi">
+            <source src="assets/video/app-guide-hi.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="guide-side">
+        <ol class="chapters" aria-label="Chapters">
+          <li><button type="button" data-t="13"><span>0:13</span>Sign in</button></li>
+          <li><button type="button" data-t="56"><span>0:56</span>Add your first hub</button></li>
+          <li><button type="button" data-t="138"><span>2:18</span>The Home screen</button></li>
+          <li><button type="button" data-t="219"><span>3:39</span>Fan and light dimmer</button></li>
+          <li><button type="button" data-t="284"><span>4:44</span>Voice commands</button></li>
+          <li><button type="button" data-t="324"><span>5:24</span>Groups and scenes</button></li>
+          <li><button type="button" data-t="368"><span>6:08</span>Automations</button></li>
+          <li><button type="button" data-t="401"><span>6:41</span>Energy and bills</button></li>
+          <li><button type="button" data-t="457"><span>7:37</span>Hub settings</button></li>
+          <li><button type="button" data-t="503"><span>8:23</span>Guest passes</button></li>
+          <li><button type="button" data-t="567"><span>9:27</span>Firmware and maintenance</button></li>
+          <li><button type="button" data-t="607"><span>10:07</span>Widgets and voice assistants</button></li>
+          <li><button type="button" data-t="646"><span>10:46</span>Profile, privacy and app updates</button></li>
+          <li><button type="button" data-t="692"><span>11:32</span>Landscape view</button></li>
+        </ol>
+        </div>
+      </div>
+      <p class="small guide-note">Narrated in Hindi (हिंदी), with English captions on screen. English narration coming soon. The video is about 22 MB.</p>
     </div>
   </section>
 
@@ -794,7 +902,7 @@ summary:hover{color:var(--green2)}
         <p class="tagline">Home, at peace.</p>
         <a href="mailto:nirvanahome.support@gmail.com">nirvanahome.support@gmail.com</a>
       </div>
-      <nav aria-label="Product"><b>Product</b><a href="#how">How it works</a><a href="#features">Features</a><a href="#videos">Videos</a><a href="#hubs">Hubs</a><a href="#app">Get the app</a></nav>
+      <nav aria-label="Product"><b>Product</b><a href="#how">How it works</a><a href="#features">Features</a><a href="#videos">Videos</a><a href="#hubs">Hubs</a><a href="#app">Get the app</a><a href="#guide">App guide</a></nav>
       <nav aria-label="Business"><b>Business</b><a href="#hotels">Hotels and homestays</a><a href="assets/nirvana-for-hotels.pdf">Hotel one-pager (PDF)</a><a href="#partners">Electricians and shops</a></nav>
       <nav aria-label="Help"><b>Help</b><a href="#faq">Questions</a><a href="privacy.html">Privacy policy</a><a href="delete-account.html">Delete your account</a></nav>
     </div>
@@ -1029,6 +1137,62 @@ summary:hover{color:var(--green2)}
       })
       .catch(function () {});
   }
+})();
+</script>
+<button class="totop" type="button" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<script>
+(function () {
+  /* menu on phones and tablets */
+  var btn = document.querySelector(".menu-btn"), m = document.getElementById("mnav");
+  function setOpen(o) {
+    btn.setAttribute("aria-expanded", o ? "true" : "false");
+    btn.setAttribute("aria-label", o ? "Close menu" : "Open menu");
+    m.hidden = !o;
+  }
+  btn.addEventListener("click", function (e) { e.stopPropagation(); setOpen(m.hidden); });
+  m.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("click", function (e) { if (!m.hidden && !m.contains(e.target)) setOpen(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !m.hidden) { setOpen(false); btn.focus(); } });
+  var wide = window.matchMedia("(min-width:901px)");
+  if (wide.addEventListener) wide.addEventListener("change", function (q) { if (q.matches) setOpen(false); });
+
+  /* back to top */
+  var tt = document.querySelector(".totop");
+  function onScroll() { tt.classList.toggle("show", window.scrollY > window.innerHeight * 1.5); }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  tt.addEventListener("click", function () {
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  });
+
+  /* app guide: chapters */
+  var v = document.getElementById("guide-video");
+  if (!v) return;
+  var bs = [].slice.call(document.querySelectorAll(".chapters button")), last = null;
+  function seek(t) {
+    function go() { v.currentTime = t; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    if (v.readyState >= 1) go();
+    else { v.preload = "metadata"; v.addEventListener("loadedmetadata", go, { once: true }); v.load(); }
+  }
+  bs.forEach(function (b) { b.addEventListener("click", function () { seek(+b.getAttribute("data-t")); }); });
+  v.addEventListener("timeupdate", function () {
+    var cur = null;
+    bs.forEach(function (b) { if (v.currentTime >= +b.getAttribute("data-t") - 0.3) cur = b; });
+    if (cur === last) return;
+    if (last) last.removeAttribute("aria-current");
+    if (cur) {
+      cur.setAttribute("aria-current", "true");
+      var ol = cur.closest(".chapters"), li = cur.parentElement;
+      if (ol.scrollWidth > ol.clientWidth + 2) {
+        if (li.offsetLeft < ol.scrollLeft || li.offsetLeft + li.offsetWidth > ol.scrollLeft + ol.clientWidth)
+          ol.scrollTo({ left: li.offsetLeft - 8, behavior: "smooth" });
+      } else if (ol.scrollHeight > ol.clientHeight + 2) {
+        if (li.offsetTop < ol.scrollTop || li.offsetTop + li.offsetHeight > ol.scrollTop + ol.clientHeight)
+          ol.scrollTo({ top: li.offsetTop - 8, behavior: "smooth" });
+      }
+    }
+    last = cur;
+  });
 })();
 </script>
 </body>
