@@ -155,6 +155,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(14,16,21,.82);backdrop-f
 .hub-x1 .ticks li::before{background-color:rgba(60,200,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%233CC8FF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .best{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
 .best b{color:var(--text)}
+.hub-link{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:var(--soft);font-size:15px;font-weight:600;text-decoration:underline;text-decoration-color:#39404D;text-underline-offset:4px}
+.hub-link:hover{color:var(--text);text-decoration-color:var(--green)}
 
 /* hotels */
 .hotel{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
@@ -442,6 +444,32 @@ summary:hover{color:var(--green2)}
   .chapters button{width:auto;white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px}
 }
 
+/* ---- v4: guides and downloads ---- */
+.docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.doc{display:flex;flex-direction:column;border-radius:24px;background:var(--card);border:1px solid var(--line);overflow:hidden;transition:border-color .2s,transform .2s}
+.doc:hover{border-color:#39404D}
+.doc-img{display:block;aspect-ratio:960/678;background:#fff;overflow:hidden;border-bottom:1px solid var(--line)}
+.doc-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.doc-img:hover img{transform:scale(1.03)}
+.doc-img:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.doc-cover{display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:960/678;padding:26px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text);background:radial-gradient(circle at 85% 15%,rgba(43,194,79,.32),rgba(43,194,79,0) 55%),radial-gradient(circle at 10% 95%,rgba(60,200,255,.22),rgba(60,200,255,0) 50%),#12151C}
+.doc-cover:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.doc-cover b{display:block;font-size:26px;line-height:1.15;letter-spacing:-.01em}
+.doc-cover span{color:var(--muted);font-size:14px}
+.doc-cover .pg{display:flex;gap:8px;flex-wrap:wrap}
+.doc-cover .pg i{font-style:normal;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid #39404D;color:var(--soft)}
+.doc-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.doc-body h3{font-size:21px;margin:0}
+.doc-body p{margin:0;color:var(--muted);font-size:15px}
+.doc-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.doc-links .btn{min-height:44px}
+.doc-meta{font-size:13px;color:var(--muted)}
+.docs-safe{display:flex;gap:14px;align-items:flex-start;margin-top:22px;padding:18px 22px;border-radius:18px;border:1px solid rgba(248,113,113,.35);background:rgba(248,113,113,.07);color:var(--soft);font-size:15px}
+.docs-safe svg{flex:none;margin-top:2px}
+.docs-soon{margin-top:14px}
+@media (min-width:600px) and (max-width:1000px){.docs{grid-template-columns:1fr 1fr}.docs .doc:first-child{grid-column:1/-1}.docs .doc:first-child .doc-cover{aspect-ratio:auto;min-height:220px}}
+@media (max-width:599px){.docs{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:28px}.doc-cover{aspect-ratio:auto;min-height:190px}.doc-links .btn{flex:1 1 auto;justify-content:center}}
+
 /* ---- v3: menu on phones and tablets ---- */
 .menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid #39404D;background:transparent;color:var(--text);align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto;padding:0}
 .menu-btn:hover{border-color:var(--green)}
@@ -454,9 +482,11 @@ summary:hover{color:var(--green2)}
 .mnav a:not(.btn)::after{content:"\203A";color:var(--muted);font-size:22px}
 .mnav a:not(.btn):hover{color:var(--text)}
 .mnav .btn{margin-top:20px;justify-content:center;width:100%}
-@media (max-width:900px){.menu-btn{display:inline-flex}.nav{gap:12px}}
+@media (max-width:1100px){.menu-btn{display:inline-flex}.nav{gap:12px}}
+@media (min-width:901px) and (max-width:1100px){.nav nav{display:none}.nav .btn{margin-left:auto}}
+.nav nav a,.nav > .btn{white-space:nowrap}
 @media (max-width:420px){.nav > .btn{display:none}.nav .menu-btn{margin-left:auto}}
-@media (min-width:901px){.mnav{display:none!important}}
+@media (min-width:1101px){.mnav{display:none!important}}
 
 /* ---- v3: jumps to a section land below the sticky menu bar ---- */
 html{scroll-padding-top:78px}
@@ -485,7 +515,7 @@ details p{margin:2px 0 14px}
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nirvana Home","url":"https://nirvana-home.github.io/","logo":"https://nirvana-home.github.io/assets/icon-512.png","email":"nirvanahome.support@gmail.com","slogan":"Home, at peace."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Nirvana Home app guide (Hindi)","description":"How to use the Nirvana Home app, step by step: signing in, adding a hub, the Home screen, fan control, voice, groups and scenes, automations, energy, hub settings, guest passes, firmware, widgets and more.","thumbnailUrl":"https://nirvana-home.github.io/assets/video/app-guide-hi.jpg","uploadDate":"2026-12-16","duration":"PT11M56S","contentUrl":"https://nirvana-home.github.io/assets/video/app-guide-hi.mp4","inLanguage":"hi"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Nirvana Home app guide (Hindi)","description":"How to use the Nirvana Home app, step by step: signing in, adding a hub, M1 or X1, naming your switches, the Home screen, fan control, voice, groups and scenes, automations, energy, hub settings, guest passes, firmware, widgets, sharing with family and more.","thumbnailUrl":"https://nirvana-home.github.io/assets/video/app-guide-hi.jpg","uploadDate":"2026-12-17","duration":"PT14M8S","contentUrl":"https://nirvana-home.github.io/assets/video/app-guide-hi.mp4","inLanguage":"hi"}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -508,6 +538,7 @@ details p{margin:2px 0 14px}
       <a href="#hotels">Hotels</a>
       <a href="#app">App</a>
       <a href="#guide">Guide</a>
+      <a href="#docs">Downloads</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-primary btn-sm" href="#updates">Get updates</a>
@@ -522,6 +553,7 @@ details p{margin:2px 0 14px}
   <a href="#hotels">Hotels and homestays</a>
   <a href="#app">Get the app</a>
   <a href="#guide">App guide video</a>
+  <a href="#docs">User guide and wiring diagrams</a>
   <a href="#faq">Questions</a>
   <a class="btn btn-primary" href="#updates">Get launch updates</a>
 </nav>
@@ -729,6 +761,7 @@ details p{margin:2px 0 14px}
               <li>Timers, scenes, voice and energy estimates</li>
             </ul>
             <div class="best"><b>Best for</b> halls and living rooms with many lights.</div>
+            <a class="hub-link" href="assets/docs/nirvana-m1-connection-diagram.png">See the M1 connection diagram</a>
           </div>
         </article>
         <article class="hub hub-x1">
@@ -742,6 +775,7 @@ details p{margin:2px 0 14px}
               <li>Sleep timer switches the fan off for you</li>
             </ul>
             <div class="best"><b>Best for</b> bedrooms, where the fan matters most.</div>
+            <a class="hub-link" href="assets/docs/nirvana-x1-connection-diagram.png">See the X1 connection diagram</a>
           </div>
         </article>
       </div>
@@ -806,8 +840,8 @@ details p{margin:2px 0 14px}
   <section id="guide" aria-labelledby="guide-h" style="padding-top:24px">
     <div class="wrap">
       <span class="kicker">App guide</span>
-      <h2 id="guide-h">Learn the whole app in 12 minutes.</h2>
-      <p class="lead" style="margin-top:18px">From signing in and adding your first hub to voice, scenes, energy and guest passes, step by step. Tap a chapter to jump to it.</p>
+      <h2 id="guide-h">Learn the whole app in 14 minutes.</h2>
+      <p class="lead" style="margin-top:18px">From signing in and adding your first hub to naming your switches, voice, scenes, energy, guest passes and sharing with family, step by step. Tap a chapter to jump to it.</p>
       <div class="guide">
         <div class="guide-player">
           <video id="guide-video" controls playsinline preload="none" width="1280" height="720" poster="assets/video/app-guide-hi.jpg" aria-label="Nirvana Home app guide, narrated in Hindi">
@@ -818,22 +852,65 @@ details p{margin:2px 0 14px}
         <ol class="chapters" aria-label="Chapters">
           <li><button type="button" data-t="13"><span>0:13</span>Sign in</button></li>
           <li><button type="button" data-t="56"><span>0:56</span>Add your first hub</button></li>
-          <li><button type="button" data-t="138"><span>2:18</span>The Home screen</button></li>
-          <li><button type="button" data-t="219"><span>3:39</span>Fan and light dimmer</button></li>
-          <li><button type="button" data-t="284"><span>4:44</span>Voice commands</button></li>
-          <li><button type="button" data-t="324"><span>5:24</span>Groups and scenes</button></li>
-          <li><button type="button" data-t="368"><span>6:08</span>Automations</button></li>
-          <li><button type="button" data-t="401"><span>6:41</span>Energy and bills</button></li>
-          <li><button type="button" data-t="457"><span>7:37</span>Hub settings</button></li>
-          <li><button type="button" data-t="503"><span>8:23</span>Guest passes</button></li>
-          <li><button type="button" data-t="567"><span>9:27</span>Firmware and maintenance</button></li>
-          <li><button type="button" data-t="607"><span>10:07</span>Widgets and voice assistants</button></li>
-          <li><button type="button" data-t="646"><span>10:46</span>Profile, privacy and app updates</button></li>
-          <li><button type="button" data-t="692"><span>11:32</span>Landscape view</button></li>
+          <li><button type="button" data-t="247"><span>4:07</span>The Home screen</button></li>
+          <li><button type="button" data-t="328"><span>5:28</span>Fan and light dimmer</button></li>
+          <li><button type="button" data-t="393"><span>6:33</span>Voice commands</button></li>
+          <li><button type="button" data-t="432"><span>7:12</span>Groups and scenes</button></li>
+          <li><button type="button" data-t="476"><span>7:56</span>Automations</button></li>
+          <li><button type="button" data-t="510"><span>8:30</span>Energy and bills</button></li>
+          <li><button type="button" data-t="565"><span>9:25</span>Hub settings</button></li>
+          <li><button type="button" data-t="588"><span>9:48</span>Guest passes</button></li>
+          <li><button type="button" data-t="652"><span>10:52</span>Firmware and maintenance</button></li>
+          <li><button type="button" data-t="692"><span>11:32</span>Widgets and voice assistants</button></li>
+          <li><button type="button" data-t="731"><span>12:11</span>Profile, privacy and app updates</button></li>
+          <li><button type="button" data-t="824"><span>13:44</span>Landscape view</button></li>
         </ol>
         </div>
       </div>
-      <p class="small guide-note">Narrated in Hindi (हिंदी), with English captions on screen. English narration coming soon. The video is about 22 MB.</p>
+      <p class="small guide-note">Narrated in Hindi (हिंदी), with English captions on screen. English narration coming soon. The video is about 26 MB.</p>
+    </div>
+  </section>
+
+  <section id="docs" aria-labelledby="docs-h" style="padding-top:24px">
+    <div class="wrap">
+      <span class="kicker">Guides and downloads</span>
+      <h2 id="docs-h">Read it, print it, wire it right.</h2>
+      <p class="lead" style="margin-top:18px">The complete user guide for the app, and the connection diagrams your electrician needs for each hub. Free to download.</p>
+      <div class="docs">
+        <article class="doc">
+          <a class="doc-cover" href="assets/docs/nirvana-home-user-guide.pdf" aria-label="Open the Nirvana Home user guide (PDF)">
+            <span>Nirvana Home</span>
+            <div><b>User guide</b><span>Edition 1.1 · December 2026</span></div>
+            <div class="pg"><i>61 pages</i><i>Every screen</i><i>Troubleshooting</i></div>
+          </a>
+          <div class="doc-body">
+            <h3>Nirvana Home user guide</h3>
+            <p>Every part of the app, step by step: adding a hub, fan control, scenes, schedules, energy, guest passes, updates and troubleshooting.</p>
+            <div class="doc-links"><a class="btn btn-ghost btn-sm" href="assets/docs/nirvana-home-user-guide.pdf" download>Download PDF</a></div>
+            <span class="doc-meta">PDF · 3.7 MB</span>
+          </div>
+        </article>
+        <article class="doc">
+          <a class="doc-img" href="assets/docs/nirvana-x1-connection-diagram.png" aria-label="Open the Nirvana X1 connection diagram at full size"><img src="assets/docs/nirvana-x1-connection-diagram-thumb.jpg" width="960" height="678" loading="lazy" alt="Nirvana X1 connection diagram: four outputs, the ceiling fan on output 4, wall switches and the optional knob"></a>
+          <div class="doc-body">
+            <h3>Nirvana X1 connection diagram</h3>
+            <p>Four outputs, the ceiling fan or dimmable light on output 4, your wall switches and the optional knob.</p>
+            <div class="doc-links"><a class="btn btn-ghost btn-sm" href="assets/docs/nirvana-x1-connection-diagram.png" download>Download image</a></div>
+            <span class="doc-meta">PNG · 1.1 MB</span>
+          </div>
+        </article>
+        <article class="doc">
+          <a class="doc-img" href="assets/docs/nirvana-m1-connection-diagram.png" aria-label="Open the Nirvana M1 connection diagram at full size"><img src="assets/docs/nirvana-m1-connection-diagram-thumb.jpg" width="960" height="678" loading="lazy" alt="Nirvana M1 connection diagram: the controller, the relay module, wall switches and loads"></a>
+          <div class="doc-body">
+            <h3>Nirvana M1 connection diagram</h3>
+            <p>The M1 controller with its relay module, your wall switches, and how channels 5 to 8 are added.</p>
+            <div class="doc-links"><a class="btn btn-ghost btn-sm" href="assets/docs/nirvana-m1-connection-diagram.png" download>Download image</a></div>
+            <span class="doc-meta">PNG · 0.6 MB</span>
+          </div>
+        </article>
+      </div>
+      <div class="docs-safe" role="note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><span><b>Wiring is a job for a qualified electrician.</b> Switch off the mains (MCB) and check there is no voltage before touching any wire. Both diagrams in one file: <a href="assets/docs/nirvana-connection-diagrams.pdf" download style="color:var(--text)">connection diagrams (PDF, 1.5 MB)</a>.</span></div>
+      <p class="small docs-soon">Coming soon: an animated connection diagram video for each hub, with a step-by-step voiceover.</p>
     </div>
   </section>
 
@@ -904,7 +981,7 @@ details p{margin:2px 0 14px}
       </div>
       <nav aria-label="Product"><b>Product</b><a href="#how">How it works</a><a href="#features">Features</a><a href="#videos">Videos</a><a href="#hubs">Hubs</a><a href="#app">Get the app</a><a href="#guide">App guide</a></nav>
       <nav aria-label="Business"><b>Business</b><a href="#hotels">Hotels and homestays</a><a href="assets/nirvana-for-hotels.pdf">Hotel one-pager (PDF)</a><a href="#partners">Electricians and shops</a></nav>
-      <nav aria-label="Help"><b>Help</b><a href="#faq">Questions</a><a href="privacy.html">Privacy policy</a><a href="delete-account.html">Delete your account</a></nav>
+      <nav aria-label="Help"><b>Help</b><a href="#faq">Questions</a><a href="assets/docs/nirvana-home-user-guide.pdf">User guide (PDF)</a><a href="assets/docs/nirvana-connection-diagrams.pdf">Connection diagrams (PDF)</a><a href="privacy.html">Privacy policy</a><a href="delete-account.html">Delete your account</a></nav>
     </div>
     <div class="foot-bottom">© 2026 Nirvana Home</div>
   </div>
@@ -925,7 +1002,7 @@ details p{margin:2px 0 14px}
     "main > section > .wrap > .kicker", "main > section > .wrap > h2", "main > section > .wrap > .lead",
     "main > section > .wrap > .small", "#faq .wrap > div:first-child", ".x-card", ".answer", ".feat .f",
     ".gallery figure", ".reel", ".moment", ".way", ".hub", ".safe .f", ".hotel > div:first-child > *",
-    ".faq details", ".fiveg-box", ".appbox", ".partner", ".updates-box"].join(",");
+    ".faq details", ".doc", ".docs-safe", ".fiveg-box", ".appbox", ".partner", ".updates-box"].join(",");
   if (!reduce && hasIO) {
     var rv = document.querySelectorAll(SEL);
     each(rv, function (el) {
