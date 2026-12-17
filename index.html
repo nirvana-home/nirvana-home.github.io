@@ -466,7 +466,7 @@ summary:hover{color:var(--green2)}
 .doc-meta{font-size:13px;color:var(--muted)}
 .docs-safe{display:flex;gap:14px;align-items:flex-start;margin-top:22px;padding:18px 22px;border-radius:18px;border:1px solid rgba(248,113,113,.35);background:rgba(248,113,113,.07);color:var(--soft);font-size:15px}
 .docs-safe svg{flex:none;margin-top:2px}
-.docs-soon{margin-top:14px}
+.wvids{margin-top:44px}.wv-h{font-size:26px}.wv-sub{margin:8px 0 0}.wv-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}@media (max-width:900px){.wv-grid{grid-template-columns:1fr}}.wv{margin:0}.wv figcaption{margin-top:12px;display:flex;flex-direction:column;gap:4px}.wv figcaption b{font-size:17px}.wv figcaption span{font-size:14px;color:var(--muted);line-height:1.45}
 @media (min-width:600px) and (max-width:1000px){.docs{grid-template-columns:1fr 1fr}.docs .doc:first-child{grid-column:1/-1}.docs .doc:first-child .doc-cover{aspect-ratio:auto;min-height:220px}}
 @media (max-width:599px){.docs{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:28px}.doc-cover{aspect-ratio:auto;min-height:190px}.doc-links .btn{flex:1 1 auto;justify-content:center}}
 
@@ -910,7 +910,20 @@ details p{margin:2px 0 14px}
         </article>
       </div>
       <div class="docs-safe" role="note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><span><b>Wiring is a job for a qualified electrician.</b> Switch off the mains (MCB) and check there is no voltage before touching any wire. Both diagrams in one file: <a href="assets/docs/nirvana-connection-diagrams.pdf" download style="color:var(--text)">connection diagrams (PDF, 1.5 MB)</a>.</span></div>
-      <p class="small docs-soon">Coming soon: an animated connection diagram video for each hub, with a step-by-step voiceover.</p>
+      <div class="wvids">
+        <h3 class="wv-h">Watch it wired, step by step</h3>
+        <p class="small wv-sub">Animated connection guides with captions on screen. A voiceover is on the way.</p>
+        <div class="wv-grid">
+          <figure class="wv">
+            <div class="guide-player"><video controls playsinline preload="none" poster="assets/video/wiring-x1.jpg" aria-label="Video: how to connect the Nirvana X1"><source src="assets/video/wiring-x1.mp4" type="video/mp4"></video></div>
+            <figcaption><b>Nirvana X1 wiring guide</b><span>2:51 · power, loads, the ceiling fan, wall switches and the knob · MP4 5.6 MB</span></figcaption>
+          </figure>
+          <figure class="wv">
+            <div class="guide-player"><video controls playsinline preload="none" poster="assets/video/wiring-m1.jpg" aria-label="Video: how to connect the Nirvana M1"><source src="assets/video/wiring-m1.mp4" type="video/mp4"></video></div>
+            <figcaption><b>Nirvana M1 wiring guide</b><span>2:47 · the relay module, power, loads, wall switches and channels 5 to 8 · MP4 5.0 MB</span></figcaption>
+          </figure>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1002,7 +1015,7 @@ details p{margin:2px 0 14px}
     "main > section > .wrap > .kicker", "main > section > .wrap > h2", "main > section > .wrap > .lead",
     "main > section > .wrap > .small", "#faq .wrap > div:first-child", ".x-card", ".answer", ".feat .f",
     ".gallery figure", ".reel", ".moment", ".way", ".hub", ".safe .f", ".hotel > div:first-child > *",
-    ".faq details", ".doc", ".docs-safe", ".fiveg-box", ".appbox", ".partner", ".updates-box"].join(",");
+    ".faq details", ".doc", ".docs-safe", ".wv", ".fiveg-box", ".appbox", ".partner", ".updates-box"].join(",");
   if (!reduce && hasIO) {
     var rv = document.querySelectorAll(SEL);
     each(rv, function (el) {
@@ -1178,6 +1191,8 @@ details p{margin:2px 0 14px}
     }, { threshold: 0.35 });
     each(vids, function (v) { vio.observe(v); });
   }
+  var wv = document.querySelectorAll(".wv video");
+  each(wv, function (v) { v.addEventListener("play", function () { each(wv, function (o) { if (o !== v) o.pause(); }); }); });
   var d = document.getElementById("player");
   if (d && typeof d.showModal === "function") {
     var big = d.querySelector("video");
