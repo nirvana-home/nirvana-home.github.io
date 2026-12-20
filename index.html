@@ -138,22 +138,27 @@ header{position:sticky;top:0;z-index:20;background:rgba(14,16,21,.82);backdrop-f
 .b1{padding:2px 18px 6px;border-radius:18px;border:4px solid #D97706;color:var(--amber);font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:52px;line-height:1;transform:rotate(-10deg);opacity:.85}
 
 /* hubs */
-.hubs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px}
+.hubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.hubs .hub h3{font-size:28px}
 .hub{border-radius:28px;background:var(--card);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
 .hub-img{height:300px;display:grid;place-items:center;position:relative;overflow:hidden}
 .hub-m1 .hub-img{background:radial-gradient(circle at 50% 55%,rgba(43,194,79,.28),rgba(23,26,33,0) 62%)}
 .hub-x1 .hub-img{background:radial-gradient(circle at 50% 55%,rgba(60,200,255,.26),rgba(23,26,33,0) 62%)}
+.hub-l1 .hub-img{background:radial-gradient(circle at 50% 55%,rgba(192,132,252,.28),rgba(23,26,33,0) 62%)}
 .hub-img img{width:auto;max-width:82%;max-height:230px}
 .hub-m1 img{transform:rotate(-6deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
  .hub-x1 img{border-radius:18px;transform:rotate(5deg);box-shadow:0 30px 50px rgba(0,0,0,.6)}
+.hub-l1 img{border-radius:18px;transform:rotate(-4deg);box-shadow:0 30px 50px rgba(0,0,0,.6)}
 .hub-body{padding:30px 32px 34px}
 .tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:14px}
 .hub-m1 .tag{background:rgba(43,194,79,.16);color:var(--green)}
 .hub-x1 .tag{background:rgba(60,200,255,.16);color:var(--cyan)}
+.hub-l1 .tag{background:rgba(192,132,252,.16);color:#C084FC}
 .hub h3{font-size:32px;margin-bottom:14px}
 .ticks{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .ticks li{display:flex;gap:12px;color:var(--soft)}
 .ticks li::before{content:"";flex:none;margin-top:4px;width:18px;height:18px;border-radius:50%;background:rgba(43,194,79,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%232BC24F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.hub-l1 .ticks li::before{background-color:rgba(192,132,252,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%23C084FC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .hub-x1 .ticks li::before{background-color:rgba(60,200,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='%233CC8FF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .best{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
 .best b{color:var(--text)}
@@ -508,7 +513,9 @@ details p{margin:2px 0 14px}
 .foot-top a[href^="mailto"],.contact-lines a{display:inline-block;padding:10px 0}
 
 /* ---- v3: two hubs side by side on tablets ---- */
-@media (min-width:600px) and (max-width:900px){.hubs{grid-template-columns:1fr 1fr}}
+@media (min-width:600px) and (max-width:900px){.hubs{grid-template-columns:1fr 1fr}.hub-l1{grid-column:1 / -1}}
+.guide-l1{margin-top:64px}
+.guide-l1 h3{font-size:28px;margin:8px 0 0}
 
 /* ---- v3: back to top ---- */
 .totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:18;width:48px;height:48px;border-radius:50%;border:1px solid #39404D;background:rgba(23,26,33,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--text);display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s,border-color .2s}
@@ -522,6 +529,7 @@ details p{margin:2px 0 14px}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nirvana Home","url":"https://nirvana-home.github.io/","logo":"https://nirvana-home.github.io/assets/icon-512.png","email":"nirvanahome.support@gmail.com","slogan":"Home, at peace."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Nirvana Home app guide (Hindi)","description":"How to use the Nirvana Home app, step by step: signing in, adding a hub, M1 or X1, naming your switches, the Home screen, fan control, voice, groups and scenes, automations, energy, hub settings, guest passes, firmware, widgets, sharing with family and more.","thumbnailUrl":"https://nirvana-home.github.io/assets/video/app-guide-hi.jpg","uploadDate":"2026-12-17","duration":"PT14M8S","contentUrl":"https://nirvana-home.github.io/assets/video/app-guide-hi.mp4","inLanguage":"hi"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Nirvana L1 guide (Hindi)","description":"How to use the Nirvana L1 LED strip controller: adding it, setting up the strips, light tiles, colour and brightness, effects, colour from the camera, music sync, the LED matrix display, wall switches and voice.","thumbnailUrl":"https://nirvana-home.github.io/assets/video/l1-guide-hi.jpg","uploadDate":"2026-12-20","duration":"PT9M42S","contentUrl":"https://nirvana-home.github.io/assets/video/l1-guide-hi.mp4","inLanguage":"hi"}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -751,7 +759,7 @@ details p{margin:2px 0 14px}
 
   <section id="hubs" aria-labelledby="hubs-h">
     <div class="wrap">
-      <span class="kicker">Two hubs</span>
+      <span class="kicker">Three hubs</span>
       <h2 id="hubs-h">Pick the one for your room.</h2>
       <div class="hubs">
         <article class="hub hub-m1">
@@ -780,6 +788,20 @@ details p{margin:2px 0 14px}
             </ul>
             <div class="best"><b>Best for</b> bedrooms, where the fan matters most.</div>
             <a class="hub-link" href="assets/docs/nirvana-x1-connection-diagram.png">See the X1 connection diagram</a>
+          </div>
+        </article>
+        <article class="hub hub-l1">
+          <div class="hub-img"><img src="assets/l1_board.jpg" width="1000" height="746" loading="lazy" alt="The Nirvana L1 LED strip controller board"></div>
+          <div class="hub-body">
+            <span class="tag">Nirvana L1</span>
+            <h3>LED strips, any colour</h3>
+            <ul class="ticks">
+              <li>8 outputs for colour LED strips (up to 300 LEDs each) and one plain RGB strip</li>
+              <li>Colours, 17 effects, music sync and a colour from your camera</li>
+              <li>7 wall switches keep working, even without Wi-Fi</li>
+            </ul>
+            <div class="best"><b>Best for</b> TV backlights, ceiling coves, stairs and shop displays.</div>
+            <a class="hub-link" href="#l1-guide">Watch the L1 guide</a>
           </div>
         </article>
       </div>
@@ -853,7 +875,7 @@ details p{margin:2px 0 14px}
       <p class="lead" style="margin-top:18px">From signing in and adding your first hub to naming your switches, voice, scenes, energy, guest passes and sharing with family, step by step. Tap a chapter to jump to it.</p>
       <div class="guide">
         <div class="guide-player">
-          <video id="guide-video" controls playsinline preload="none" width="1280" height="720" poster="assets/video/app-guide-hi.jpg" aria-label="Nirvana Home app guide, narrated in Hindi">
+          <video id="guide-video" class="guide-video" controls playsinline preload="none" width="1280" height="720" poster="assets/video/app-guide-hi.jpg" aria-label="Nirvana Home app guide, narrated in Hindi">
             <source src="assets/video/app-guide-hi.mp4" type="video/mp4">
           </video>
         </div>
@@ -874,6 +896,32 @@ details p{margin:2px 0 14px}
           <li><button type="button" data-t="731"><span>12:11</span>Profile, privacy and app updates</button></li>
           <li><button type="button" data-t="824"><span>13:44</span>Landscape view</button></li>
         </ol>
+        </div>
+      </div>
+      <div class="guide-l1" id="l1-guide">
+        <span class="kicker" style="color:#C084FC">Nirvana L1 guide</span>
+        <h3>Your LED strips in 10 minutes.</h3>
+        <p class="lead" style="margin-top:12px">Setting up the strips, colours, effects, music sync, the LED matrix and the wall switches, step by step.</p>
+        <div class="guide">
+          <div class="guide-player">
+            <video class="guide-video" controls playsinline preload="none" width="1280" height="720" poster="assets/video/l1-guide-hi.jpg" aria-label="Nirvana L1 guide, narrated in Hindi">
+              <source src="assets/video/l1-guide-hi.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="guide-side">
+          <ol class="chapters" aria-label="L1 guide chapters">
+          <li><button type="button" data-t="18"><span>0:18</span>What the L1 is</button></li>
+          <li><button type="button" data-t="56"><span>0:56</span>Add the L1</button></li>
+          <li><button type="button" data-t="87"><span>1:27</span>LED strips settings</button></li>
+          <li><button type="button" data-t="237"><span>3:57</span>Your lights on Home</button></li>
+          <li><button type="button" data-t="280"><span>4:40</span>Colour and brightness</button></li>
+          <li><button type="button" data-t="328"><span>5:28</span>Effects</button></li>
+          <li><button type="button" data-t="372"><span>6:12</span>Colour from the camera</button></li>
+          <li><button type="button" data-t="396"><span>6:36</span>Music sync</button></li>
+          <li><button type="button" data-t="462"><span>7:42</span>LED matrix display</button></li>
+          <li><button type="button" data-t="529"><span>8:49</span>Switches, voice and more</button></li>
+          </ol>
+          </div>
         </div>
       </div>
     </div>
@@ -1286,10 +1334,11 @@ details p{margin:2px 0 14px}
     window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
   });
 
-  /* app guide: chapters */
-  var v = document.getElementById("guide-video");
+  /* guide videos: chapters (each .guide has its own video and chapter list) */
+  [].slice.call(document.querySelectorAll(".guide")).forEach(function (g) {
+  var v = g.querySelector(".guide-video");
   if (!v) return;
-  var bs = [].slice.call(document.querySelectorAll(".chapters button")), last = null;
+  var bs = [].slice.call(g.querySelectorAll(".chapters button")), last = null;
   function seek(t) {
     function go() { v.currentTime = t; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
     if (v.readyState >= 1) go();
@@ -1316,6 +1365,7 @@ details p{margin:2px 0 14px}
   }
   v.addEventListener("timeupdate", mark);
   v.addEventListener("seeked", mark);
+  });
 })();
 </script>
 </body>
