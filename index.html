@@ -118,9 +118,11 @@ header{position:sticky;top:0;z-index:20;background:rgba(14,16,21,.82);backdrop-f
 .f .ic{width:48px;height:48px;border-radius:14px;background:rgba(43,194,79,.14);display:grid;place-items:center;margin-bottom:16px}
 .f h3{font-size:21px;margin-bottom:6px}
 .f p{margin:0;color:var(--muted);font-size:15.5px}
+.gallery,.reels{scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
+.gallery::-webkit-scrollbar,.reels::-webkit-scrollbar{display:none}
 .gallery{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:46px 4px 12px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:#39404D transparent}
 .gallery figure{flex:0 0 190px;margin:0;scroll-snap-align:start;text-align:center}
-@media (min-width:1100px){.gallery figure{flex:1 1 0;min-width:0}}
+@media (min-width:1100px){.gallery figure{flex:0 0 220px}}
 .gallery img{width:100%;filter:drop-shadow(0 24px 36px rgba(0,0,0,.55))}
 .gallery figcaption{margin-top:14px;font-size:15px;color:var(--soft);font-weight:600}
 .small{font-size:14px;color:var(--muted)}
@@ -160,6 +162,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(14,16,21,.82);backdrop-f
 
 /* hotels */
 .hotel{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hlist{list-style:none;padding:0;margin:0 0 4px;display:grid;gap:14px}
+.hlist li{display:grid;grid-template-columns:22px 1fr;gap:12px;color:var(--muted)}
+.hlist li b{color:var(--text);font-weight:600}
+.hlist li::before{content:"";width:9px;height:9px;margin-top:9px;border-radius:50%;background:var(--green,#2BC24F);box-shadow:0 0 0 5px rgba(43,194,79,.16)}
 .qr-card{justify-self:center;width:min(360px,100%);padding:28px;border-radius:28px;background:#fff;color:#111318;transform:rotate(-3deg);box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 0 10px rgba(43,194,79,.14)}
 .qr-card .room{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px}
 .qr-card .room b{font-family:"Bricolage Grotesque",sans-serif;font-size:28px}
@@ -197,7 +203,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 40px;color:var(--muted);f
 /* videos */
 .reels{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px 4px 14px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:#39404D transparent}
 .reel{flex:0 0 200px;scroll-snap-align:start;text-decoration:none;color:var(--text);display:block}
-@media (min-width:1100px){.reel{flex:1 1 0;min-width:0}}
+@media (min-width:1100px){.reel{flex:0 0 250px}}
 .reel:hover{color:var(--text)}
 .poster{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:9/16;background:#0B0D10;border:1px solid var(--line);box-shadow:0 24px 40px rgba(0,0,0,.45);transition:transform .2s,border-color .2s}
 .reel:hover .poster,.reel:focus-visible .poster{transform:translateY(-3px);border-color:rgba(43,194,79,.7)}
@@ -300,7 +306,7 @@ header.scrolled{background:rgba(14,16,21,.95);box-shadow:0 12px 32px rgba(0,0,0,
 
 /* ticker */
 .marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0B0D11;padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.track{display:flex;width:max-content;animation:marq 42s linear infinite}
+.track{display:flex;width:max-content;animation:marq 24s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
 .half{display:flex;gap:46px;padding-right:46px}
 .half span{display:inline-flex;align-items:center;gap:14px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px;color:var(--soft);white-space:nowrap}
@@ -657,7 +663,6 @@ details p{margin:2px 0 14px}
         <figure><img src="assets/app_energy.png" width="400" height="837" loading="lazy" alt="Energy screen with estimated units and cost"><figcaption>Estimated units and cost</figcaption></figure>
         <figure><img src="assets/app_scenes.png" width="400" height="837" loading="lazy" alt="Scenes such as Good night and Movie"><figcaption>One-tap scenes</figcaption></figure>
       </div>
-      <p class="small">The Nirvana Home app is for Android phones. Screens show sample rooms.</p>
     </div>
   </section>
 
@@ -688,7 +693,6 @@ details p{margin:2px 0 14px}
           <h3>Guest passes</h3><p>Share the switches, not the password.</p>
         </a>
       </div>
-      <p class="small">The videos have no sound.</p>
     </div>
   </section>
 
@@ -801,8 +805,13 @@ details p{margin:2px 0 14px}
         <span class="kicker">For hotels and homestays</span>
         <h2 id="hotels-h">Hand guests a QR code, not a remote.</h2>
         <p class="lead" style="margin-top:22px">At check-in, the front desk prints one QR code for the room. The guest scans it with the <a href="#app">Nirvana Home app</a> and switches that room's lights and fans from their phone.</p>
-        <div class="chips"><span>Works only for their room</span><span>Stops by itself at check-out</span><span>Guests need no account</span><span>Energy for every stay</span></div>
-        <p style="color:var(--muted);margin:0">The Nirvana Hotel app on the front-desk PC handles check-in, check-out, and switching off empty rooms, with staff sign-in and an activity log.</p>
+        <div class="chips"><span>Works only for their room</span><span>Room switches off at check-out</span><span>Guests need no account</span><span>Energy for every stay</span><span>Works without the internet</span></div>
+        <ul class="hlist">
+          <li><span><b>A room board at the front desk.</b> The Nirvana Hotel app on the reception PC shows who is staying, who leaves today, and which rooms wait for cleaning. Check in, extend a stay or check out in one click.</span></li>
+          <li><span><b>The same board on staff phones.</b> Housekeeping marks a room ready, staff switch an empty room off, and a new hub is added by scanning its label.</span></li>
+          <li><span><b>Nothing left running.</b> When a stay ends, the hub switches the room off by itself, even if the PC is off.</span></li>
+          <li><span><b>Easy to look after.</b> Staff sign-in, an activity log, one-click updates for every hub, and a backup that moves everything to a new PC.</span></li>
+        </ul>
         <div class="cta" style="margin:28px 0 0">
           <a class="btn btn-primary" href="mailto:nirvanahome.support@gmail.com?subject=Hotel%20demo&amp;body=Hi%20Nirvana%20team%2C%0A%0AWe%27d%20like%20a%20demo%20of%20Nirvana%20for%20our%20property.%0A%0AHotel%20or%20homestay%20name%3A%20%0ACity%3A%20%0ANumber%20of%20rooms%3A%20%0A">Book a hotel demo</a>
           <a class="btn btn-ghost" href="assets/nirvana-for-hotels.pdf" download>Download the one-pager (PDF)</a>
@@ -1227,6 +1236,28 @@ details p{margin:2px 0 14px}
       })
       .catch(function () {});
   }
+
+  /* ---- screenshot and video rows slide by themselves ---- */
+  if (!reduce) [].forEach.call(document.querySelectorAll(".gallery,.reels"), function (row) {
+    var held = false, holdUntil = 0, seen = false;
+    function hold(ms) { holdUntil = Date.now() + ms; }
+    row.addEventListener("mouseenter", function () { held = true; });
+    row.addEventListener("mouseleave", function () { held = false; });
+    row.addEventListener("focusin", function () { held = true; });
+    row.addEventListener("focusout", function () { held = false; });
+    row.addEventListener("touchstart", function () { hold(8000); }, { passive: true });
+    row.addEventListener("wheel", function () { hold(8000); }, { passive: true });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(row);
+    else seen = true;
+    setInterval(function () {
+      if (held || !seen || document.hidden || Date.now() < holdUntil || document.querySelector("dialog[open]")) return;
+      var first = row.children[0];
+      if (!first || row.scrollWidth <= row.clientWidth + 4) return;
+      var step = first.getBoundingClientRect().width + (parseFloat(getComputedStyle(row).columnGap) || 0);
+      if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) row.scrollTo({ left: 0, behavior: "smooth" });
+      else row.scrollBy({ left: step, behavior: "smooth" });
+    }, 2800);
+  });
 })();
 </script>
 <button class="totop" type="button" aria-label="Back to top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
