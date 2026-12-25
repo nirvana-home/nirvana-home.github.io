@@ -520,7 +520,14 @@ details p{margin:2px 0 14px}
 .totop:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 /* ---- v5: soft logo-colour background, one box per section, no boxes behind single texts ---- */
 :root{--page:radial-gradient(60vw 60vw at 100% 0%,rgba(43,194,79,.13),rgba(43,194,79,0) 70%),radial-gradient(60vw 60vw at 0% 100%,rgba(19,153,249,.13),rgba(19,153,249,0) 70%),linear-gradient(155deg,#0E1015,#0F151B);--box:linear-gradient(150deg,#191D25,#12161C)}
-html[data-theme="light"]{--bg2:#F1F7F6;--page:radial-gradient(70vw 70vw at 100% 0%,rgba(43,194,79,.22),rgba(43,194,79,0) 70%),radial-gradient(70vw 70vw at 0% 100%,rgba(60,200,255,.26),rgba(60,200,255,0) 70%),linear-gradient(155deg,#FFFFFF,#EEF6F4);--box:linear-gradient(150deg,#FFFFFF 0%,#FAFDFC 55%,#EFF8F6 100%)}
+html[data-theme="light"]{--bg:#DFF3EA;--bg2:#E2F3F0;--card:#E9F6F3;--line:#BFDCD6;--line2:#8FB5AE;--hover:#D2EBE6;--muted:#4A5665;--green:#0F6532;--cyan:#075985;--amber:#8F3F06;--red:#A81717;--hdr:rgba(218,241,232,.88);--hdr2:rgba(218,241,232,.97);--glass:rgba(230,246,242,.95);--panel:rgba(226,244,240,.7);--page:radial-gradient(80vw 80vw at 100% 0%,rgba(43,194,79,.30),rgba(43,194,79,0) 70%),radial-gradient(80vw 80vw at 0% 100%,rgba(60,200,255,.36),rgba(60,200,255,0) 70%),linear-gradient(155deg,#DDF3E8,#D3ECF6);--box:linear-gradient(135deg,#DDF5E5 0%,#E6F6F1 45%,#D9EFFA 100%)}
+html[data-theme="light"] section.box:nth-of-type(even){--box:linear-gradient(135deg,#D9EFFA 0%,#E6F6F3 50%,#DBF4E3 100%)}
+html[data-theme="light"] .qr-card,html[data-theme="light"] .plate,html[data-theme="light"] .sv-plate{background:linear-gradient(145deg,#EAF8EF,#DCF0F9)}
+html[data-theme="light"] .rocker{background:linear-gradient(180deg,#F1FAF6,#E2F2F4)}
+html[data-theme="light"] header.scrolled{box-shadow:0 8px 24px rgba(16,60,50,.12)}
+html[data-theme="light"] .story-steps li:not(.on) .n{color:var(--green)}
+html[data-theme="light"] .qr-card .room span,html[data-theme="light"] .qr-card p{color:#4A5665}
+html[data-theme="light"] .doc-img{background:linear-gradient(145deg,#EAF8EF,#DCF0F9)}html[data-theme="light"] .doc-img img{mix-blend-mode:multiply}
 body{background:none}html{background:var(--bg)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--page);pointer-events:none}
 .name{background:none;border:0}
