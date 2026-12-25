@@ -151,7 +151,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(14,16,21,.82);backdrop-f
 .hub-img img{width:auto;max-width:82%;max-height:230px}
 .hub-m1 img{transform:rotate(-6deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
  .hub-x1 img{border-radius:18px;transform:rotate(5deg);box-shadow:0 30px 50px rgba(0,0,0,.6)}
-.hub-l1 img{border-radius:18px;transform:rotate(-4deg);box-shadow:0 30px 50px rgba(0,0,0,.6)}
+.hub-l1 img{transform:rotate(-4deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
 .hub-body{padding:30px 32px 34px}
 .tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:14px}
 .hub-m1 .tag{background:rgba(43,194,79,.16);color:var(--green)}
@@ -481,7 +481,8 @@ summary:hover{color:var(--green2)}
 .docs-safe{display:flex;gap:14px;align-items:flex-start;margin-top:22px;padding:18px 22px;border-radius:18px;border:1px solid rgba(248,113,113,.35);background:rgba(248,113,113,.07);color:var(--soft);font-size:15px}
 .docs-safe svg{flex:none;margin-top:2px}
 .wvids{margin-top:44px}.wv-h{font-size:26px}.wv-sub{margin:8px 0 0}.wv-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}@media (max-width:900px){.wv-grid{grid-template-columns:1fr}}.wv{margin:0}.wv figcaption{margin-top:12px;display:flex;flex-direction:column;gap:4px}.wv figcaption b{font-size:17px}.wv figcaption span{font-size:14px;color:var(--muted);line-height:1.45}
-@media (min-width:600px) and (max-width:1000px){.docs{grid-template-columns:1fr 1fr}.docs .doc:first-child{grid-column:1/-1}.docs .doc:first-child .doc-cover{aspect-ratio:auto;min-height:220px}}
+@media (min-width:600px) and (max-width:1000px){.docs{grid-template-columns:1fr 1fr}}
+@media (min-width:1001px){.docs .doc:first-child{grid-column:1/-1;flex-direction:row}.docs .doc:first-child .doc-cover{aspect-ratio:auto;min-height:230px;flex:0 0 calc((100% - 44px)/3);border-bottom:0;border-right:1px solid var(--line)}.docs .doc:first-child .doc-body{padding:28px 32px}}
 @media (max-width:599px){.docs{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:28px}.doc-cover{aspect-ratio:auto;min-height:190px}.doc-links .btn{flex:1 1 auto;justify-content:center}}
 
 /* ---- v3: menu on phones and tablets ---- */
@@ -787,6 +788,7 @@ details p{margin:2px 0 14px}
             <h3>4 switches + fan speed</h3>
             <ul class="ticks">
               <li>Set the ceiling fan speed from the app, your voice or an optional knob on the wall</li>
+              <li>The plug for your wall switches comes with the hub. The fan version also comes with the knob and its plug</li>
               <li>Or dim a light instead of a fan</li>
               <li>Sleep timer switches the fan off for you</li>
             </ul>
@@ -795,17 +797,19 @@ details p{margin:2px 0 14px}
           </div>
         </article>
         <article class="hub hub-l1">
-          <div class="hub-img"><img src="assets/l1_board.jpg" width="1000" height="746" loading="lazy" alt="The Nirvana L1 LED strip controller board"></div>
+          <div class="hub-img"><img src="assets/l1_board.png" width="1000" height="866" loading="lazy" alt="The Nirvana L1 LED strip controller board"></div>
           <div class="hub-body">
             <span class="tag">Nirvana L1</span>
             <h3>LED strips, any colour</h3>
             <ul class="ticks">
               <li>8 outputs for colour LED strips (up to 300 LEDs each) and one plain RGB strip</li>
               <li>Colours, 17 effects, music sync and a colour from your camera</li>
-              <li>7 wall switches keep working, even without Wi-Fi</li>
+              <li>2 wall switches, each for 4 outputs, work even without Wi-Fi</li>
+              <li>The 2-pin plugs for the LED strips come with the hub</li>
             </ul>
             <div class="best"><b>Best for</b> TV backlights, ceiling coves, stairs and shop displays.</div>
-            <a class="hub-link" href="#l1-guide">Watch the L1 guide</a>
+            <a class="hub-link" href="assets/docs/nirvana-l1-connection-diagram.png">See the L1 connection diagram</a><br>
+            <a class="hub-link" style="margin-top:0" href="#l1-guide">Watch the L1 guide</a>
           </div>
         </article>
       </div>
@@ -908,7 +912,7 @@ details p{margin:2px 0 14px}
         </ol>
         </div>
       </div>
-      <p class="guide-en">Prefer English? <a href="assets/video/app-guide-en.mp4">Watch the English app guide</a> (10:36, text on screen, no sound).</p>
+      <p class="guide-en">Prefer English? <a href="assets/video/app-guide-en.mp4">Watch the English app guide</a> (10:45, text on screen, no sound).</p>
       <div class="guide-l1" id="l1-guide">
         <span class="kicker" style="color:#C084FC">Nirvana L1 guide</span>
         <h3>Automate your LED strip in 10 minutes.</h3>
@@ -961,7 +965,7 @@ details p{margin:2px 0 14px}
           <a class="doc-img" href="assets/docs/nirvana-x1-connection-diagram.png" aria-label="Open the Nirvana X1 connection diagram at full size"><img src="assets/docs/nirvana-x1-connection-diagram-thumb.jpg" width="960" height="678" loading="lazy" alt="Nirvana X1 connection diagram: four outputs, the ceiling fan on output 4, wall switches and the optional knob"></a>
           <div class="doc-body">
             <h3>Nirvana X1 connection diagram</h3>
-            <p>Four outputs, the ceiling fan or dimmable light on output 4, your wall switches and the optional knob.</p>
+            <p>Four outputs, the ceiling fan or dimmable light on output 4, your wall switches and the optional knob. The switch plug comes with the hub; the knob and its plug come with the fan version.</p>
             <div class="doc-links"><a class="btn btn-ghost btn-sm" href="assets/docs/nirvana-x1-connection-diagram.png" download>Download image</a></div>
             <span class="doc-meta">PNG · 1.1 MB</span>
           </div>
@@ -975,8 +979,17 @@ details p{margin:2px 0 14px}
             <span class="doc-meta">PNG · 0.6 MB</span>
           </div>
         </article>
+        <article class="doc">
+          <a class="doc-img" href="assets/docs/nirvana-l1-connection-diagram.png" aria-label="Open the Nirvana L1 connection diagram at full size"><img src="assets/docs/nirvana-l1-connection-diagram-thumb.jpg" width="960" height="678" loading="lazy" alt="Nirvana L1 connection diagram: the power supply, a colour LED strip on output 1, a plain RGB strip and two wall switches"></a>
+          <div class="doc-body">
+            <h3>Nirvana L1 connection diagram</h3>
+            <p>The power supply, colour strips on the 8 outputs, one plain RGB or RGBW strip, and your two wall switches. The 2-pin plugs for the strips come with the hub.</p>
+            <div class="doc-links"><a class="btn btn-ghost btn-sm" href="assets/docs/nirvana-l1-connection-diagram.png" download>Download image</a></div>
+            <span class="doc-meta">PNG · 0.3 MB</span>
+          </div>
+        </article>
       </div>
-      <div class="docs-safe" role="note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><span><b>Wiring is a job for a qualified electrician.</b> Switch off the mains (MCB) and check there is no voltage before touching any wire. Both diagrams in one file: <a href="assets/docs/nirvana-connection-diagrams.pdf" download style="color:var(--text)">connection diagrams (PDF, 1.5 MB)</a>.</span></div>
+      <div class="docs-safe" role="note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><span><b>Wiring is a job for a qualified electrician.</b> Switch off the mains (MCB) and check there is no voltage before touching any wire. All three diagrams in one file: <a href="assets/docs/nirvana-connection-diagrams.pdf" download style="color:var(--text)">connection diagrams (PDF, 3.1 MB)</a>.</span></div>
       <div class="wvids">
         <h3 class="wv-h">Watch it wired, step by step</h3>
         <div class="wv-grid">
@@ -1020,7 +1033,7 @@ details p{margin:2px 0 14px}
       <div class="faq">
         <details><summary>Do I need new switches?</summary><p>No. Nirvana fits behind the switchboard you already have, and the switches on the wall keep working as before.</p></details>
         <details><summary>Who installs it?</summary><p>Nirvana connects to your home's mains wiring, so it must be fitted by a qualified electrician. After that, you set it up yourself from the app.</p></details>
-        <details><summary>Will it work with my ceiling fan?</summary><p>The Nirvana X1 is made for regular ceiling fans, the kind you control with a regulator on the wall. It sets the speed from the app, your voice or an optional knob on the wall. The Nirvana M1 switches fans on and off.</p></details>
+        <details><summary>Will it work with my ceiling fan?</summary><p>The Nirvana X1 is made for regular ceiling fans, the kind you control with a regulator on the wall. It sets the speed from the app, your voice or an optional knob on the wall. The fan version of the X1 comes with that knob and its plug. The Nirvana M1 switches fans on and off.</p></details>
         <details><summary>What happens if the internet goes down?</summary><p>At home, the app talks to Nirvana directly over your Wi-Fi, so your lights and fans keep working. Control from outside the home needs the internet.</p></details>
         <details><summary>Do the wall switches work if the Wi-Fi is down?</summary><p>Yes. Your switches are wired to the Nirvana board, so they work whenever there's power, Wi-Fi or not.</p></details>
         <details><summary>Can I switch things on and off when I'm away?</summary><p>Yes, once the hub is linked to your Nirvana account in the app. Then the app works over the internet from anywhere. At home it uses your Wi-Fi, even when the internet is down.</p></details>
