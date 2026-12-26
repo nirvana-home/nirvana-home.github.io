@@ -465,7 +465,7 @@ summary:hover{color:var(--green2)}
 .doc-meta{font-size:13px;color:var(--muted)}
 .docs-safe{display:flex;gap:14px;align-items:flex-start;margin-top:22px;padding:18px 22px;border-radius:18px;border:1px solid rgba(248,113,113,.35);background:rgba(248,113,113,.07);color:var(--soft);font-size:15px}
 .docs-safe svg{flex:none;margin-top:2px}
-.wvids{margin-top:44px}.wv-h{font-size:26px}.wv-sub{margin:8px 0 0}.wv-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}@media (max-width:900px){.wv-grid{grid-template-columns:1fr}}.wv{margin:0}.wv figcaption{margin-top:12px;display:flex;flex-direction:column;gap:4px}.wv figcaption b{font-size:17px}.wv figcaption span{font-size:14px;color:var(--muted);line-height:1.45}
+.wvids{margin-top:44px}.wv-h{font-size:26px}.wv-sub{margin:8px 0 0}.wv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:20px}@media (max-width:900px){.wv-grid{grid-template-columns:1fr}}.wv{margin:0}.wv figcaption{margin-top:12px;display:flex;flex-direction:column;gap:4px}.wv figcaption b{font-size:17px}.wv figcaption span{font-size:14px;color:var(--muted);line-height:1.45}
 @media (min-width:600px) and (max-width:1000px){.docs{grid-template-columns:1fr 1fr}}
 @media (min-width:1001px){.docs .doc:first-child{grid-column:1/-1;flex-direction:row}.docs .doc:first-child .doc-cover{aspect-ratio:auto;min-height:230px;flex:0 0 calc((100% - 44px)/3);border-bottom:0;border-right:1px solid var(--line)}.docs .doc:first-child .doc-body{padding:28px 32px}}
 @media (max-width:599px){.docs{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:28px}.doc-cover{aspect-ratio:auto;min-height:190px}.doc-links .btn{flex:1 1 auto;justify-content:center}}
@@ -1050,6 +1050,10 @@ section.fiveg,#app,#partners,#updates{padding:0;margin:28px 0}
           <figure class="wv">
             <div class="guide-player"><video controls playsinline preload="none" poster="assets/video/wiring-m1.jpg" aria-label="Video: how to connect the Nirvana M1, narrated in Hindi"><source src="assets/video/wiring-m1-hi.mp4" type="video/mp4"></video></div>
             <figcaption><b>Nirvana M1 wiring guide</b><span>2:36 · the relay module, power, loads, wall switches and channels 5 to 8</span></figcaption>
+          </figure>
+          <figure class="wv">
+            <div class="guide-player"><video controls playsinline preload="none" poster="assets/video/wiring-l1.jpg" aria-label="Video: how to connect the Nirvana L1, narrated in Hindi"><source src="assets/video/wiring-l1-hi.mp4" type="video/mp4"></video></div>
+            <figcaption><b>Nirvana L1 wiring guide</b><span>2:49 · the power supply, colour strips, the plain RGB strip, wall switches and the app</span></figcaption>
           </figure>
         </div>
       </div>
